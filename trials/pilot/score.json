@@ -1,0 +1,82 @@
+{
+  "native": {
+    "closed": {
+      "answered": 2,
+      "attempt_seconds": 12.819827250088565,
+      "attempt_seconds_per_success": 12.819827250088565,
+      "input_per_success": 22061.0,
+      "missing": [],
+      "non_ok": {},
+      "pairs": 1,
+      "raw_pair_rate": 1.0,
+      "raw_pairs": 1,
+      "raw_pass": 2,
+      "raw_rate": 1.0,
+      "strict": 1,
+      "strict_rate": 1.0,
+      "uncached_input": 22061,
+      "wall_seconds": 12.819827318191528,
+      "wall_seconds_per_success": 12.819827318191528,
+      "wrong": []
+    },
+    "open": {
+      "answered": 0,
+      "attempt_seconds": null,
+      "attempt_seconds_per_success": null,
+      "input_per_success": null,
+      "missing": [],
+      "non_ok": {},
+      "pairs": 0,
+      "raw_pair_rate": null,
+      "raw_pairs": 0,
+      "raw_pass": 0,
+      "raw_rate": null,
+      "strict": 0,
+      "strict_rate": null,
+      "uncached_input": null,
+      "wall_seconds": null,
+      "wall_seconds_per_success": null,
+      "wrong": []
+    }
+  },
+  "short": {
+    "closed": {
+      "answered": 2,
+      "attempt_seconds": 12.648223291966133,
+      "attempt_seconds_per_success": 12.648223291966133,
+      "input_per_success": 22113.0,
+      "missing": [],
+      "non_ok": {},
+      "pairs": 1,
+      "raw_pair_rate": 1.0,
+      "raw_pairs": 1,
+      "raw_pass": 2,
+      "raw_rate": 1.0,
+      "strict": 1,
+      "strict_rate": 1.0,
+      "uncached_input": 22113,
+      "wall_seconds": 11.90315556526184,
+      "wall_seconds_per_success": 11.90315556526184,
+      "wrong": []
+    },
+    "open": {
+      "answered": 0,
+      "attempt_seconds": null,
+      "attempt_seconds_per_success": null,
+      "input_per_success": null,
+      "missing": [],
+      "non_ok": {},
+      "pairs": 0,
+      "raw_pair_rate": null,
+      "raw_pairs": 0,
+      "raw_pass": 0,
+      "raw_rate": null,
+      "strict": 0,
+      "strict_rate": null,
+      "uncached_input": null,
+      "wall_seconds": null,
+      "wall_seconds_per_success": null,
+      "wrong": []
+    }
+  }
+}

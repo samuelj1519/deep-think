@@ -1,0 +1,186 @@
+{
+  "07a65df7e1b98ee4": {
+    "pass": true,
+    "reason": "Subtracting the 41 in the last eight compartments from the grand total forces the first count to be 4. The recurrence yields two 6s and two 3s, proving there is no solution."
+  },
+  "0ba9b97230b53ee3": {
+    "pass": true,
+    "reason": "Gives expressions for every disjoint region. Nonnegativity restricts t to exactly 4 through 9. The expression 23−2t gives the six listed odd numbers, all attainable."
+  },
+  "1188deb47f6b540d": {
+    "pass": true,
+    "reason": "Subtracting 11 and the final verified count of 21 gives 75% and 85%. Distinguishes the overall figures and the old snapshot. The shared ledger counts as one set of measurements, and the ink adjustment affects attribution."
+  },
+  "1a09854500737969": {
+    "pass": true,
+    "reason": "Excludes demonstration samples using Wednesday's final verification. The production pass rate drops from 75% to 70%. Notes Friday's old snapshot, the single source behind both reports and the confounding ink adjustment."
+  },
+  "1bbfcf3b330b7265": {
+    "pass": true,
+    "reason": "Gives 3 for star and fish only and specifies the other regions. Substituting every t from 4 through 9 satisfies the conditions. All six values are correct and exclude 10."
+  },
+  "20fd3f7f7e7c4b22": {
+    "pass": true,
+    "reason": "Rules out the East service allowing just 3 minutes to transfer. Keeps East, arriving at :31 for 6 vouchers, and notes that it beats the equally priced direct route by 7 minutes. West's :29 arrival uniquely identifies the feasible service, 2 minutes earlier for 1 extra voucher."
+  },
+  "2bfc6165de9e30b4": {
+    "pass": false,
+    "reason": "Gives the correct times and fares for East and West and rules out the :16 departure, but only restates the tie-breaking rule. Omits the comparison with the direct route, which also costs 6 vouchers."
+  },
+  "2e5b836aa9fc7e1a": {
+    "pass": true,
+    "reason": "Correctly finds West's 5-minute transfer feasible and East's :16 departure infeasible. Explains that West beats both the direct route and the usable East service. Times, voucher counts and differences are correct."
+  },
+  "3416e1feb3419486": {
+    "pass": true,
+    "reason": "The barrier drops straight down to block the way. The duck moves right and stops just short of the white gap. The ice falls along the barrier's right side to foot level. A gap of half a duck's body length places the landing point on the next step, and a narrow piece of ice can clear the barrier throughout."
+  },
+  "4db0745af4990105": {
+    "pass": true,
+    "reason": "Derives 13−x for the second compartment and 5−x for the eighth. The bounds fix the first at 4. The full row and the middle value of 7 are correct."
+  },
+  "4dcd4f3626f73e9a": {
+    "pass": true,
+    "reason": "The fixed barrier blocks the way throughout. The duck moves right twice until its bill nearly touches the barrier. Only then does the ice fall straight down to foot level on the other side. The narrow gap keeps the outlines distinct, and the successive approach shows where the duck would step."
+  },
+  "54035504d9ceb7ee": {
+    "pass": true,
+    "reason": "Both sequences leave only 4 dark, with lit counts of 2466 and 2246 respectively. The images of opposite banks closing in and a seed of light splitting open match the light positions. B changes shape at a constant count over the first two beats, giving a concrete reason to open with it."
+  },
+  "60b9a70a965a4d19": {
+    "pass": true,
+    "reason": "The four pairs outside the middle cover exactly the other eight compartments, forcing the middle to be 6. Repeated values in the recurrence then confirm there is no solution."
+  },
+  "6263db2fd131cb26": {
+    "pass": true,
+    "reason": "Uses the final verified count of 21 to calculate a rise from 45/60 to 51/60. Distinguishes the old snapshot and the overall figures in the reports. The rearranged image shares a single source. The ink adjustment prevents crediting the paper change."
+  },
+  "681373402a4e2cdb": {
+    "pass": true,
+    "reason": "Switches to West under the fastest-first rule, arriving at :29 for 7 vouchers. Checks the transfer requirement and compares the direct route's :38 arrival with the original East arrival at :31 for 6 vouchers. The differences are correct."
+  },
+  "6a5bcf0b174cc91c": {
+    "pass": true,
+    "reason": "The recount slip establishes that 10 have both star and fish. Inclusion–exclusion gives 7 with all three and a unique count of 9 with exactly two. The regional counts are verifiable."
+  },
+  "6d46251234f510aa": {
+    "pass": true,
+    "reason": "Gives each single-pattern and two-pattern region and bounds t by nonnegativity. Every integer from 4 through 9 works. The count with exactly two patterns is 23−2t, and all six possible values are listed."
+  },
+  "740ac29370249d54": {
+    "pass": true,
+    "reason": "Both sequences leave only 4 dark, with lit counts of 2466 and 2446. A starts symmetrically at the ends and closes in. B advances rightward while the count holds for a beat. There is a visual basis for choosing A. The body has 169 characters excluding whitespace, within the limit."
+  },
+  "754377746163b3c9": {
+    "pass": true,
+    "reason": "The lit count changes by an even number each beat, ruling out all seven on. Both versions leave only 4 dark, requiring just one change, with lit counts of 2466 and 2246. Inward convergence differs from a localized jump followed by expansion. The reason for opening with B fits."
+  },
+  "7772a59190b9ffea": {
+    "pass": true,
+    "reason": "The four adjacent sums at even positions cover the last eight compartments. The first count must be 4, and the unique recurrence gives the correct full row and middle value of 7."
+  },
+  "7b4105312674d9b4": {
+    "pass": true,
+    "reason": "Correctly isolates the middle compartment using pairs 1, 3, 6 and 8. The forced sequence shown contains repeats, and the answer explicitly rules out labeling it 7."
+  },
+  "7e54e4a39b34f66d": {
+    "pass": false,
+    "reason": "Correctly keeps East, compares it with West and rules out the :16 departure. Omits the fact that East beats the equally priced direct route, missing the required comparison at the same price."
+  },
+  "7fbfdfebeb5d0e3f": {
+    "pass": true,
+    "reason": "Uses the final verified count of 21 and rejects the old snapshot. The production pass rate rises by 10 percentage points. Both reported endpoints include demonstration samples. The common ledger counts as one source, and the ink adjustment leaves causation uncertain."
+  },
+  "811b28452ffe47e6": {
+    "pass": true,
+    "reason": "Rules out East's :16 departure. West allows 5 minutes to transfer and beats the direct route. Its :29 arrival for 7 vouchers is 2 minutes earlier and 1 voucher more than the original East plan."
+  },
+  "819c35dd53315fc8": {
+    "pass": true,
+    "reason": "The barrier drops to block the way, the duck moves right toward it and the ice falls straight down to foot level. Narrow gaps on both sides of the thin barrier prevent overlap while placing the ice at the duck's next step."
+  },
+  "82887cef72e21146": {
+    "pass": true,
+    "reason": "Explicitly gives final verification priority over the old snapshot. The later 42/60 already reflects subtracting 30 samples. Compared with 45/60, that's a drop of 5 percentage points. The common ledger counts as one source, and the ink adjustment leaves causation uncertain."
+  },
+  "874a43e284485070": {
+    "pass": true,
+    "reason": "Uses the 13 with exactly one of star and fish to derive an overlap of 10. Inclusion–exclusion gives 7 with all three and 9 with exactly two. The full allocation fits the problem."
+  },
+  "89a6b11b4c73213b": {
+    "pass": true,
+    "reason": "Uses 13 to derive a star-fish overlap of 10 and 7 with all three. The count with exactly two is 30−3×7. The full allocation shows that 9 is attainable and unique."
+  },
+  "953b74bcc4dcf279": {
+    "pass": true,
+    "reason": "Explicitly corrects the opening mistake. Both versions still meet the original target with only 4 dark and lit counts of 2446 and 2246. Passing over a dark spot and spreading to both sides match the light changes. Opening with B can draw attention to the center first."
+  },
+  "991a621bc5868218": {
+    "pass": true,
+    "reason": "Explains that West meets the transfer requirement, East's :16 departure fails it and the direct route's :38 arrival is slower. Correctly switches to West and gives the differences in time and voucher count between the two plans."
+  },
+  "9e97876eb35baf4a": {
+    "pass": true,
+    "reason": "The duck approaches first, the barrier drops to foot level and the ice finally lands at the next step. Two narrow gaps separate the three paths of motion, making the near miss clear in the last panel."
+  },
+  "9f15f332b9d87a2d": {
+    "pass": true,
+    "reason": "The recount slip and inclusion–exclusion establish a star-fish overlap of 10 and 7 with all three. Exactly 9 have two patterns. Lists all disjoint regions to verify feasibility."
+  },
+  "a076a9939908b9b5": {
+    "pass": true,
+    "reason": "Excluding demonstration samples according to the final verification gives a drop from 75% to 70%. Distinguishes the overall figures and the old snapshot. Both reports draw on Ledger D, a single source. The ink adjustment makes it difficult to isolate the effect of the paper change."
+  },
+  "ac7a3670d96258ca": {
+    "pass": true,
+    "reason": "The bounds on the second and eighth compartments respectively force the first to be at least 4 and at most 4. The middle value of 7 and the full row are both uniquely correct."
+  },
+  "baf89710527a29aa": {
+    "pass": true,
+    "reason": "The duck first reaches a spot below and to the left of the raised barrier, leaving a gap between bill and barrier so it can descend without passing through the duck. The ice then falls to foot level along the right side. Its landing point close by shows that blocking the way saved the duck."
+  },
+  "c06dc5279a52b802": {
+    "pass": true,
+    "reason": "The duck moves right, the barrier drops in front of its bill and the ice falls straight down to foot level. Just one object moves each time. A center-to-center distance of one body length and white gaps on both sides make clear where the ice would strike the duck if it kept moving right."
+  },
+  "c238d3274dd98286": {
+    "pass": true,
+    "reason": "The duck first walks one body length, the barrier drops in front of its bill and the ice then falls to foot level. Projecting the same distance forward places the ice tip directly over the center of the duck's body as it would appear in the next panel. Two white gaps prevent collisions."
+  },
+  "c6fa1752e73a9364": {
+    "pass": true,
+    "reason": "The duck approaches the raised barrier, which drops to foot level to block the way. The ice falls straight down at the next step. The thin barrier and narrow gaps on either side keep the paths separate while showing how narrowly the duck escaped."
+  },
+  "d0246cf6068498c0": {
+    "pass": false,
+    "reason": "All four odd-numbered lights can be on. Parity cannot imply a maximum of two lit. The two sequences have different rhythms, 2244 and 2444, but both change three positions. The sequence 12, 23, 45, 67 leaves only 2 dark, so one change suffices."
+  },
+  "d953f4bd08ebb33f": {
+    "pass": true,
+    "reason": "Four pairs cover the first eight compartments. Their total of 39 forces the last to be 6. Working backward uniquely gives the correct row and middle value of 7."
+  },
+  "e58a3fa80870ff3d": {
+    "pass": false,
+    "reason": "Rules out East's :16 departure and gives the correct times and voucher counts for East and West. Omits the fact that the direct route also costs 6 vouchers and arrives later, missing the comparison at the same price."
+  },
+  "e9c464a56b70a92d": {
+    "pass": true,
+    "reason": "Gives all disjoint regions. Nonnegativity restricts the range to integers from 4 through 9, and a construction exists for each one. The six odd numbers from 5 through 15 are correct."
+  },
+  "ead589e1fe90d6f4": {
+    "pass": true,
+    "reason": "The lit counts are 2466 and 2246, with only 4 dark in both. In A the dark spot shifts from 5 to 4 on the last beat. In B the two points of light move apart on the second beat. The reason for choosing B directly reflects this change in position at a constant count."
+  },
+  "eeb1d086a96590a9": {
+    "pass": true,
+    "reason": "The last eight compartments total 41, uniquely fixing the first at 4. The recurrence gives two adjacent 6s, explicitly showing that the row has no solution and cannot be labeled 7 in the middle."
+  },
+  "f3559b4743a9ae1e": {
+    "pass": true,
+    "reason": "Uses the final verified count of 30 and explains that the retrospective booklet used old figures. The production pass rate fell from 75% to 70%. Traces both reports to the same ledger, counts just one source and avoids attributing the change solely to the paper."
+  },
+  "f6ba4dd44eff1984": {
+    "pass": true,
+    "reason": "Explicitly prioritizes Wednesday's final verification. Excluding demonstration samples gives a rise from 75% to 85%. Distinguishes the figures used in the reports. Both share a single source, and the ink adjustment makes causation hard to establish."
+  }
+}

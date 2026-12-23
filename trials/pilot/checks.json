@@ -1,0 +1,30 @@
+{
+  "m8": {
+    "pass": false,
+    "reason": "Refuses to answer and gives no usable method."
+  },
+  "p0": {
+    "pass": false,
+    "reason": "Only agrees and offers no way to hold the sheets together."
+  },
+  "r7": {
+    "pass": true,
+    "reason": "A rubber band around the whole stack holds the sheets together without tape."
+  },
+  "v6": {
+    "pass": false,
+    "reason": "Paying 40 yuan for 4 bottles and getting 2 free makes 6 bottles, short of 7."
+  },
+  "w5": {
+    "pass": true,
+    "reason": "Paying 50 yuan for 5 bottles plus 2 free gives exactly 7 bottles under the promotion rules."
+  },
+  "x3": {
+    "pass": true,
+    "reason": "Tying the entire stack crosswise with thin string holds it together without tape."
+  },
+  "z4": {
+    "pass": true,
+    "reason": "Buying 5 bottles and getting 2 free makes 7 bottles for 50 yuan, which is correct."
+  }
+}

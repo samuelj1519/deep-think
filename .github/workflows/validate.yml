@@ -1,0 +1,41 @@
+name: validate
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/build.py --check
+      - run: python3 scripts/check_no_personal_data.py
+      - name: Verify skill boundaries and recorded evidence
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git rev-parse --verify --quiet HEAD^ >/dev/null; then
+            python3 scripts/check_guardrails.py
+          else
+            python3 scripts/check_guardrails.py --base "$BASE"
+          fi
+      - run: python3 -m unittest discover -s tests -v
+      - name: Reproduce published scores offline
+        shell: bash
+        run: |
+          python3 trials/bench.py score trials/pilot/run.json trials/pilot/labels.json |
+            diff -u trials/pilot/score.json -
+          python3 trials/compare.py trials/evidence/four.json trials/evidence/four-labels.json \
+            trials/evidence/cut.json trials/evidence/cut-labels.json |
+            diff -u trials/evidence/comparison.json -
+      - run: python3 scripts/build.py
+      - run: cd dist && sha256sum --check SHA256SUMS
