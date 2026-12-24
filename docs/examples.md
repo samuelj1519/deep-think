@@ -1,6 +1,6 @@
 # Try Deep Think
 
-Select `deep-think` using your agent's skill picker or invocation syntax. These synthetic examples are edited illustrations of the 3-step protocol: calibrate level and scope, verify before concluding, and deliver a professional report with concrete value to you.
+Select `deep-think` using your agent's skill picker or invocation syntax. These synthetic examples illustrate the 3-step protocol: calibrate level and scope, verify before concluding, and deliver a clear report with practical value.
 
 ## 1. Deep topic analysis with adaptive calibration
 
@@ -17,28 +17,67 @@ Before writing a report, give me three quick details:
 
 > Practitioner—I've shipped cron/polling jobs before. I'm deciding whether a 3-person team should migrate a ~50k events/day billing-adjacent workflow. Reliability and low maintenance matter more than sub-second latency.
 
-**Turn 2 — Structured professional report**
+**Turn 2 — Clear report aligned with `v0.4.0`**
 
-- **Executive conclusion:** Keep polling with an idempotent DB-backed job table for now (high confidence within the stated scale and team constraints). A queue solves latency and fan-out scaling you do not currently have, while adding operational failure modes you would have to maintain.
-- **Core mechanism and mental model:** Think of polling vs. queues as *where state and failure recovery live*. A DB-backed polling table keeps state change and job creation in one transaction, so "did we record the event and enqueue the work?" cannot diverge. A separate broker splits those into two systems, introducing dual-write gaps, outbox patterns, consumer lag, and dead-letter replay.
-- **Evidence, trade-offs, and key distinctions:** At 50k events/day (~0.6 events/sec average, perhaps 5–10/sec burst), a properly indexed relational table (`status`, `next_run_at`, `FOR UPDATE SKIP LOCKED`) handles the load comfortably without a new infrastructure component. If the workflow is billing-adjacent, transactional consistency and easy SQL inspection outweigh broker throughput. *(Without inspecting your actual peak burst rate, DB engine, and payload size, those figures are design-level estimates—check them against production metrics first.)*
-- **Strongest objections and reversal conditions:** The strongest case for switching is multi-consumer fan-out or spiky traffic that saturates DB connections/locks during polling sweeps. Revisit the choice if any of these hold: sustained burst load pushes job-table locking onto DB CPU, more than 2–3 independent teams need to subscribe to the same events, or sub-second end-to-end latency becomes a hard requirement.
-- **Reusable mental model:** *Avoid keeping two separate ledgers.* Whenever two systems have to agree on the same facts, the real trouble is rarely normal speed—it is fixing the mess when one side updates and the other fails. That is the same reason small teams keep state and jobs in one database, small shops avoid tracking inventory and sales in two disconnected spreadsheets, and work gets dropped most often at handoffs between departments.
-- **Value and implications for you:**
-  - *Mental-model update:* Queues are not a universal "next maturity step"; for low-throughput, high-integrity jobs, they often shift complexity from application code into distributed failure recovery.
-  - *Avoidable trap:* Migrating to a broker before adopting idempotent handlers and dead-letter visibility still loses or duplicates billing work—just across two systems instead of one.
-  - *Concrete next steps:* Add a `status` + `attempts` + `next_run_at` index, enforce idempotency keys on handlers, alert on oldest pending job age, and record peak events/minute before considering a broker.
+### Bottom line
+
+Keep polling with a database-backed job table for now. Within this traffic scale and team size, a separate message broker solves problems you do not yet have while adding failure modes you would have to maintain.
+
+### Where the real cost hides
+
+A DB-backed polling table keeps state change and job creation inside one transaction, so "did we record the payment and queue the follow-up?" stays consistent automatically. A separate broker splits that work across two systems, introducing dual-write gaps, outbox patterns, consumer lag, and dead-letter replay.
+
+At 50k events/day (~0.6 events/sec average, perhaps 5–10/sec burst), a properly indexed relational table (`status`, `next_run_at`, `FOR UPDATE SKIP LOCKED`) handles the load comfortably. Because the workflow is billing-adjacent, transactional consistency and easy SQL inspection matter more than broker throughput. *(Without inspecting your real burst peak, DB engine, and payload size, treat those numbers as design-level estimates.)*
+
+| Dimension | DB-backed polling table | Separate message broker |
+|---|---|---|
+| State consistency | Single DB transaction | Two systems; needs outbox/retries |
+| Burst & fan-out ceiling | Solid for tens of jobs/sec | Built for high bursts and many consumers |
+| Maintenance for 3 engineers | Low; standard SQL inspection | Higher; queue ops, lag alerts, replay tooling |
+| Typical break-even trigger | Default starting point | Multi-team consumers, heavy bursts, or sub-second SLA |
+
+### Best case for switching and main failure risks
+
+The strongest argument for a broker is multi-consumer fan-out or spiky bursts that pin DB connections during polling sweeps. On the flip side, the most common way a migration backfires is assuming a broker removes bugs—without idempotent handlers and dead-letter visibility, billing jobs still duplicate or silently fail, just across two systems instead of one.
+
+### Avoid keeping two separate ledgers
+
+Whenever two systems have to agree on the same facts, the real trouble is rarely normal speed—it is fixing the mess when one side updates and the other fails. That same pattern explains why small teams keep state and jobs in one database, why small shops avoid tracking inventory and sales in two disconnected spreadsheets, and why work gets dropped most often at handoffs between departments.
+
+### Quick self-check before migrating
+
+Revisit a message broker once any two of these hold in production logs:
+- Job-table polling pushes sustained DB CPU or lock contention into alert territory.
+- More than 2–3 independent teams need to subscribe to the same events.
+- End-to-end latency under one second becomes a hard product requirement.
+- Burst traffic routinely exceeds what indexed polling drains inside your SLA window.
+
+### Next steps
+
+- **Low-risk moves now:** Add a `(status, next_run_at)` index, enforce idempotency keys on handlers, alert on oldest pending job age, and log peak events/minute for 30 days.
+- **Hold off for now:** Wait to introduce a broker until those 30-day peak numbers show a real bottleneck; staying on polling costs almost nothing today except keeping handler interfaces clean for a later swap.
+
+*Further directions if useful: estimate polling load from your actual peak burst and payload size, or sketch a minimal outbox design in case you later need a broker.*
 
 ## 2. Claim and metric verification
 
 > Two summaries say our event attendance doubled when we dropped advance reservations. Both cite one gate report showing counts rose from 100 to 200. A separate ticket log with repeat scans removed shows 80 unique visitors before and 100 after; a guest concert also ran the second day. Should we drop reservations next time?
 
-**Sample answer**
+### Verdict
 
-- **Executive conclusion:** Do not treat "attendance doubled" as established, and hold off on making no-reservation a permanent rule until you isolate the guest-concert effect.
-- **Evidence and distinctions:** Both summaries derive from a single gate report—so they count as **one source**, not independent confirmation—and that report counts *entries* (including repeat scans) rather than unique people. Deduplicated ticket logs show unique attendance rose **25%** (80 to 100), not 100%. Meanwhile, the guest concert ran on the same day, confounding cause and effect.
-- **Strongest objection and missing check:** Dropping reservations may still have driven part of the +20 unique visitors, and a daily total cannot prove whether simultaneous occupancy stayed inside venue limits.
-- **Value and next steps:** Run one comparable event *without* special programming while tracking deduplicated entries and peak interval occupancy; only generalize if both attendance and capacity stay acceptable.
+Do not treat "attendance doubled" as established, and avoid making no-reservation a permanent rule until you separate out the guest-concert effect.
+
+### What the numbers actually show
+
+Both summaries trace back to a single gate report, so they count as **one source**, not independent confirmation. Worse, that gate counter simplifies reality by counting *entries* (including repeat scans) rather than unique visitors—deduplicated ticket logs show unique attendance rose **25%** (80 to 100), not 100%.
+
+### Confounders and missing checks
+
+Because the guest concert ran on the same day, the data cannot isolate how much of the extra 20 visitors came from dropping reservations. Also, a daily total cannot confirm whether simultaneous crowd size stayed within venue limits.
+
+### Next step
+
+Run one comparable event *without* special programming, tracking both deduplicated entries and peak interval occupancy. Generalize only if attendance and crowd safety both hold up.
 
 ## 3. Targeted multi-turn follow-up (no forced report template)
 
