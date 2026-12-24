@@ -2,17 +2,17 @@
 
 A single-file [Agent Skill](https://agentskills.io/specification) for explicit use when you want a deep, evidence-backed analysis of a topic, problem, or decision—calibrated to your cognitive level and delivered as a professional report with concrete value for your goal.
 
-[Read the skill](SKILL.md) · [Examples](docs/examples.md) · [Release v0.4.0](https://github.com/samuelj1519/deep-think/releases/tag/v0.4.0) · [MIT](LICENSE)
+[Read the skill](SKILL.md) · [Examples](docs/examples.md) · [Release v0.4.1](https://github.com/samuelj1519/deep-think/releases/tag/v0.4.1) · [MIT](LICENSE)
 
 ## Install
 
 Run this in your project with Node.js and npm. Choose your agent and installation scope when prompted.
 
 ```sh
-npx skills add https://github.com/samuelj1519/deep-think/raw/v0.4.0/SKILL.md
+npx skills add https://github.com/samuelj1519/deep-think/raw/v0.4.1/SKILL.md
 ```
 
-Prefer a manual install? Download the [ZIP](https://github.com/samuelj1519/deep-think/releases/download/v0.4.0/deep-think-0.4.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.4.0/SHA256SUMS), then [verify and copy the skill](docs/install.md#verify-the-download).
+Prefer a manual install? Download the [ZIP](https://github.com/samuelj1519/deep-think/releases/download/v0.4.1/deep-think-0.4.1.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.4.1/SHA256SUMS), then [verify and copy the skill](docs/install.md#verify-the-download).
 
 [Installation and removal](docs/install.md) covers Antigravity CLI, Claude Code, Codex, Cursor and Gemini CLI. The skill needs no separate account, scripts or knowledge base. Your agent supplies the model, tools and permissions.
 

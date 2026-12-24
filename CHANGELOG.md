@@ -27,3 +27,7 @@
 - Upgraded `SKILL.md` into an executable 3-step deep-analysis protocol: adaptive level/scope calibration (college-sophomore clarity baseline, at most one brief calibration round), tool-backed primary-source verification (separating facts from stance, incentives, beliefs, and emotion; checking what metrics simplify away; time-anchoring perishable figures; deliberate disconfirming checks), and a clear report & practical value contract while preserving `## Boundaries` verbatim.
 - Added guidance for concise declarative headings, natural idiomatic prose, purposeful tables/diagrams, focusing depth on the 1–2 decisive tensions, cross-disciplinary reusable mental models, quick self-check rules for decisions, and concise follow-up directions.
 - Updated `README.md` and `docs/examples.md` to reflect the upgraded protocol.
+
+## [0.4.1] - 2026-12-24
+
+- Embedded lightweight in-conversation user guidance directly into `SKILL.md` (without lecturing): gently surfacing leading premises, asking for goal/constraints/current hunch during optional calibration, naming the 1–2 load-bearing facts most worth personally spot-checking against primary sources, prompting concrete missing inputs for tailored recalculation, and noting when tools or saved self-check rules help.
