@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/build.py --check
       - run: python3 scripts/check_no_personal_data.py
-      - name: Verify skill boundaries and recorded evidence
+      - name: Verify skill boundaries and changelog
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -29,15 +29,5 @@ jobs:
             python3 scripts/check_guardrails.py --base "$BASE"
           fi
       - run: python3 -m unittest discover -s tests -v
-      - name: Reproduce published scores offline
-        shell: bash
-        run: |
-          python3 -m trials.distinction.replay | diff -u trials/distinction/score.json -
-          python3 -m trials.value.replay | diff -u trials/value/score.json -
-          python3 trials/bench.py score trials/pilot/run.json trials/pilot/labels.json |
-            diff -u trials/pilot/score.json -
-          python3 trials/compare.py trials/evidence/four.json trials/evidence/four-labels.json \
-            trials/evidence/cut.json trials/evidence/cut-labels.json |
-            diff -u trials/evidence/comparison.json -
       - run: python3 scripts/build.py
       - run: cd dist && sha256sum --check SHA256SUMS

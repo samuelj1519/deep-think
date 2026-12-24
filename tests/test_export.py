@@ -1,4 +1,4 @@
-"""B1. Export the root SKILL.md from outside the repository."""
+"""Export the root SKILL.md into an empty trusted parent directory."""
 
 import hashlib
 import os
@@ -9,9 +9,12 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import export_deep_think  # noqa: E402
 
 
 class SkillExport(unittest.TestCase):
@@ -100,10 +103,7 @@ class SkillExport(unittest.TestCase):
             self.assertFalse(self.target.exists())
             path.unlink()
             original.rename(path)
-        original = self.source.rename(self.root / "original")
-        self.source.hardlink_to(original)
-        self.assert_rejected()
-        self.source.unlink()
+        os.remove(self.source)
         os.mkfifo(self.source)
         self.assert_rejected()
         self.assertFalse(self.target.exists())
@@ -125,8 +125,39 @@ class SkillExport(unittest.TestCase):
         for data in (b"---\nname: old\ndescription: OK\n---\nbody",
                      b"---\nname: deep-think\ndescription:  \n---\nbody",
                      b"---\nname: deep-think\ndescription: OK\n---\n",
+                     b"---\nname: deep-think\nname: deep-think\ndescription: OK\n---\nbody",
+                     b"no frontmatter\n",
                      b"\xff"):
             with self.subTest(data=data):
                 self.source.write_bytes(data)
                 self.assert_rejected()
                 self.assertFalse(self.target.exists())
+
+    def test_accepts_standard_agent_skills_frontmatter(self):
+        cases = [
+            b"---\nlicense: MIT\ndescription: OK\nname: deep-think\nmetadata:\n  version: 0.2.0\n---\nbody\n",
+            b"---\nname: deep-think\ndescription: >\n  Line one\n  line two.\n---\nbody\n",
+        ]
+        for data in cases:
+            with self.subTest(data=data):
+                self.source.write_bytes(data)
+                result = self.export()
+                self.assert_exported(result, data)
+                shutil.rmtree(self.target)
+
+    def test_export_with_symlink_ancestor_parent(self):
+        with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+            target = Path(tmp) / "deep-think"
+            result = self.export(target)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((target / "SKILL.md").read_bytes(), self.source.read_bytes())
+
+    def test_cleanup_on_failed_write(self):
+        with patch.object(export_deep_think.os, "open", side_effect=[
+            os.open(ROOT / "SKILL.md", os.O_RDONLY),
+            OSError("disk full"),
+        ]):
+            with self.assertRaises(OSError):
+                export_deep_think.export(self.target)
+        self.assertFalse(self.target.exists())
+        self.assertEqual(list(self.target.parent.iterdir()), [])

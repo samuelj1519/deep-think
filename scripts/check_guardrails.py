@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
-"""Check the skill boundaries, published trial records, and append-only changelog."""
+"""Check the skill boundaries and append-only changelog against a baseline commit."""
 import argparse
 from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "SKILL.md"
-FROZEN = (
-    "trials/plan-a.md", "trials/plan-b.md", "trials/translation.md",
-    "trials/behavior.json", "trials/pilot", "trials/evidence",
-    "trials/value/PLAN.md", "trials/value/study.json", "trials/value/score.json",
-    "trials/distinction/study.json", "trials/distinction/score.json",
-)
 
 
 def git(root, *args):
@@ -45,9 +39,6 @@ def check_repo(root, base="origin/main"):
     history = git(root, "show", f"{commit}:CHANGELOG.md")
     if not (root / "CHANGELOG.md").read_bytes().startswith(history):
         errors.append("CHANGELOG.md is append-only")
-    changed = git(root, "diff", "--no-renames", "--name-only", "--diff-filter=MDT",
-                  commit, "--", *FROZEN).decode().splitlines()
-    errors.extend(f"preserve recorded trial material: {path}" for path in changed)
     return errors
 
 

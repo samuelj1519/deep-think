@@ -7,7 +7,7 @@ Choose one method. The installed skill is a single file at `deep-think/SKILL.md`
 With Node.js and npm installed, open your project and run the [skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx skills add https://github.com/samuelj1519/deep-think/raw/v0.2.0/SKILL.md
+npx skills add https://github.com/samuelj1519/deep-think/raw/v0.3.0/SKILL.md
 ```
 
 Review the scope and targets before confirming. Append `--global` for a user-wide installation or `--agent` followed by a target below to select an agent. A project install can create or update `skills-lock.json`.
@@ -18,17 +18,17 @@ Review the scope and targets before confirming. Append `--global` for a user-wid
 | Claude Code | `--agent claude-code` | `.claude/skills/deep-think/` |
 | Codex | `--agent codex` | `.agents/skills/deep-think/` |
 | Cursor | `--agent cursor` | `.agents/skills/deep-think/` |
-| Gemini CLI | `--agent gemini-cli` | `.agents/skills/deep-think/` |
+| Gemini CLI | `--agent gemini-cli` | `.gemini/skills/deep-think/` |
 
 These are project destinations for `skills` 1.12.2. Several agents share a directory, so one copy may be visible to more than one agent. Check [other targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) in the CLI documentation. Installation alone does not establish that the host loaded the skill.
 
 ### Which GitHub URL should I use?
 
-The versioned `/raw/` URL above downloads just the skill. The shorthand `npx skills add samuelj1519/deep-think` follows the default branch and can copy the entire repository, including tests and research data, because the root is the skill directory. Use the versioned file for a minimal installation.
+The versioned `/raw/` URL above downloads just the skill. The shorthand `npx skills add samuelj1519/deep-think` follows the default branch and can copy the entire repository because the root is the skill directory. Use the versioned file for a minimal installation.
 
 ## Install from the release ZIP
 
-Download [deep-think-0.2.0.zip](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/deep-think-0.2.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/SHA256SUMS) into an empty folder. GitHub's automatic source archives include the whole project.
+Download [deep-think-0.3.0.zip](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/deep-think-0.3.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/SHA256SUMS) into an empty folder. GitHub's automatic source archives include the whole project.
 
 ### Verify the download
 
@@ -36,10 +36,10 @@ On macOS or Linux, open the download folder and run the following commands.
 
 ```sh
 shasum -a 256 -c SHA256SUMS &&
-unzip -Z1 deep-think-0.2.0.zip
+unzip -Z1 deep-think-0.3.0.zip
 ```
 
-Linux also supports `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash .\deep-think-0.2.0.zip -Algorithm SHA256` with the checksum and inspect the ZIP contents.
+Linux also supports `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash .\deep-think-0.3.0.zip -Algorithm SHA256` with the checksum and inspect the ZIP contents.
 
 Stop if the checksum fails or the listing contains anything other than `deep-think/SKILL.md`. Extract into an empty folder and review the file. Keep the [MIT notice](../LICENSE) when redistributing the skill. The archive comment contains the full notice.
 
@@ -55,17 +55,16 @@ If the skill is missing, check the directory depth and installation scope, then 
 
 ## Export from source
 
-On macOS or Linux with Python 3.12, run these commands from the root of a trusted checkout. They create an empty staging directory for the export.
+On macOS or Linux with Python 3.12+, run these commands from the root of a trusted checkout. They create an empty staging directory for the export.
 
 ```sh
 stage="$(mktemp -d)" &&
-stage="$(cd "$stage" && pwd -P)" &&
 python3 scripts/export_deep_think.py "$stage/deep-think" &&
 cmp SKILL.md "$stage/deep-think/SKILL.md" &&
 printf '%s\n' "$stage/deep-think"
 ```
 
-The [exporter](../scripts/export_deep_think.py) refuses links, parent traversal and overwrites. After an interruption, use a fresh directory. Copy the verified folder as described [above](#choose-one-location).
+The [exporter](../scripts/export_deep_think.py) rejects symlinks, parent traversal and overwrites. After an interruption, use a fresh directory. Copy the verified folder as described [above](#choose-one-location).
 
 ## Update or remove
 

@@ -1,45 +1,35 @@
 # Deep Think
 
-A single-file [Agent Skill](https://agentskills.io/specification) for exploring a field, thinking through a disagreement, reading a work closely or revisiting a decision when the evidence changes.
+A single-file [Agent Skill](https://agentskills.io/specification) for explicit use when a question benefits from tighter verification: checking assumptions and metrics, recalculating after inputs change, testing counterexamples, and weighing competing explanations or decisions.
 
-[Read the skill](SKILL.md) · [Examples](docs/examples.md) · [Release v0.2.0](https://github.com/samuelj1519/deep-think/releases/tag/v0.2.0) · [MIT](LICENSE)
+[Read the skill](SKILL.md) · [Examples](docs/examples.md) · [Release v0.3.0](https://github.com/samuelj1519/deep-think/releases/tag/v0.3.0) · [MIT](LICENSE)
 
 ## Install
 
 Run this in your project with Node.js and npm. Choose your agent and installation scope when prompted.
 
 ```sh
-npx skills add https://github.com/samuelj1519/deep-think/raw/v0.2.0/SKILL.md
+npx skills add https://github.com/samuelj1519/deep-think/raw/v0.3.0/SKILL.md
 ```
 
-Prefer a manual install? Download the [ZIP](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/deep-think-0.2.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/SHA256SUMS), then [verify and copy the skill](docs/install.md#verify-the-download).
+Prefer a manual install? Download the [ZIP](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/deep-think-0.3.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/SHA256SUMS), then [verify and copy the skill](docs/install.md#verify-the-download).
 
 [Installation and removal](docs/install.md) covers Antigravity CLI, Claude Code, Codex, Cursor and Gemini CLI. The skill needs no separate account, scripts or knowledge base. Your agent supplies the model, tools and permissions.
 
 ## Try it
 
-Select `deep-think` explicitly in your agent. Ask in your own words. Include any sources, constraints or competing views that matter.
+Select `deep-think` explicitly in your agent, then ask in your own words with any constraints, sources or updates that matter.
 
-> We started rotating partners at our Saturday dance. By the third tune, 21 of 24 newcomers had danced, up from 12 of 22. One wrote, “I danced all three. Easier than being the only one to step out.” Should we make rotation the rule?
+> A supplier quoted $50 setup plus $1 per poster against our usual $2 per poster. We'll order either 40 or 80 posters.
+>
+> *Follow-up:* The supplier corrected setup to $90. Everything else stands. What changes?
 
-An edited answer to this fictional question starts with a tension in the numbers. **The same arrangement can make it easier to join and harder to leave.** Break up the whole line between tunes so anyone can step away before the next pairing. Then ask two questions. Was there a dance you wanted but couldn't get? Was there one you wanted to pass on but felt you couldn't?
+The update flips the 80-poster choice from the new supplier ($130 vs. $160) to the usual one ($160 vs. $170), shifts break-even from 50 to 90 posters, and drops the quoted 100-poster saving from 25% to 5%, while leaving the 40-poster choice unchanged.
 
-[Read the full discussion](docs/works/discussion.md) to see what else changed on those nights and how an objection reshapes the caller's announcement.
+See [more examples](docs/examples.md) for metric verification, counterexamples and constraint-preserving alternatives.
 
-## Explore other questions
+## Scope and evidence
 
-| Start with | Then ask |
-|---|---|
-| [An unfamiliar field](docs/works/research.md) | Two studies report different success rates. Did they count the same event? |
-| [A short story](docs/works/reading.md) | Why does the father leave a hinge squeaking? What would a silent door change? |
-| [A price comparison](docs/examples.md#revisit-the-answer) | The supplier corrected one fee. Which orders should we move? |
+Deep Think is a lightweight optional prompt, not a replacement for the native agent. Small synthetic comparisons archived in the [`v0.2.0` Git tag](https://github.com/samuelj1519/deep-think/tree/v0.2.0) did not establish a general advantage over strong native models; the clearest observed differences appeared on multi-turn updates and exact boundary recalculations.
 
-[How the skill works](docs/method.md) explains the reasoning behind these examples.
-
-## What the tests tell us
-
-In [12 paired conversations](trials/distinction/README.md), Deep Think passed every check on all 12 tasks. The native agent did so on nine. The two judges agreed on one clear win. Both answers chose the same delivery van, but only Deep Think calculated both supplier deadlines correctly. The other two differences depended on disputed judgments.
-
-In a [30-question comparison](trials/value/README.md), this version had one win, two losses and 27 ties against v0.1.0. These small synthetic studies do not establish a general advantage. The [original Chinese trial](trials/results.md) used different instructions.
-
-[Reproduce the scores](trials/README.md) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [Changelog](CHANGELOG.md)

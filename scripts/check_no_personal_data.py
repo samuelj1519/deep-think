@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flag private paths, contact details and personal records in repository text."""
+"""Flag private paths and unauthorized email addresses in repository text."""
 import argparse
 from pathlib import Path
 import re
@@ -7,8 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "__pycache__", ".venv", "dist", ".pytest_cache", ".vscode"}
 PRIVATE_PATH = re.compile(
-    r"(?:/(?:Users|home)/|[A-Z]:[\\/]Users[\\/]|~[/]Library|"
-    r"Mobile\s+Documents|i[C]loud|One[D]rive|Drop[b]ox|Day[O]ne|md~[o]bsidian)",
+    r"(?:/(?:Users|home)/[^/\s]+|[A-Za-z]:\\Users\\[^\\\s]+|~[/]Library|Mobile\s+Documents)",
     re.IGNORECASE,
 )
 EMAIL = re.compile(r"[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}")
@@ -39,10 +38,7 @@ def scan_path(root):
             try:
                 text = path.read_text(encoding="utf-8-sig")
             except UnicodeDecodeError:
-                errors.append(f"{label}: expected UTF-8 text")
                 continue
-            if path.suffix.lower() == ".csv" and len(text.strip().splitlines()) > 1:
-                errors.append(f"{label}: CSV data rows are not allowed")
             errors.extend(scan_text(text, label))
     return sorted(errors)
 

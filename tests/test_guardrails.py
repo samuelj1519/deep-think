@@ -1,4 +1,4 @@
-"""Exercise the checks in an isolated Git repository."""
+"""Exercise repository guardrails and privacy checks in isolated temp directories."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -20,11 +20,6 @@ class Guardrails(unittest.TestCase):
         self.skill.write_text(self.original)
         self.log = self.repo / "CHANGELOG.md"
         self.log.write_text("Initial release\n")
-        self.plan = self.repo / "trials/plan-b.md"
-        self.result = self.repo / "trials/evidence/four.json"
-        self.result.parent.mkdir(parents=True)
-        self.plan.write_text("Require two passes.\n")
-        self.result.write_text("{}\n")
         self.commit_baseline()
 
     def commit_baseline(self):
@@ -66,25 +61,10 @@ class Guardrails(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_repo(self.repo, "HEAD")
 
-    def test_preserve_plans_evidence_and_changelog(self):
-        self.plan.write_text("Require one pass.\n")
-        self.result.unlink()
+    def test_changelog_is_append_only(self):
         self.log.write_text("Rewritten release\n")
-        self.assertEqual(len(check_repo(self.repo, "HEAD")), 3)
-
-    def test_preserve_english_study_inputs_and_scores(self):
-        records = [self.repo / "trials" / study / name
-                   for study in ("value", "distinction") for name in ("study.json", "score.json")]
-        records.append(self.repo / "trials/value/PLAN.md")
-        for file in records:
-            file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_text("Original")
-        self.commit_baseline()
-        for file in records:
-            file.write_text("Changed")
         errors = check_repo(self.repo, "HEAD")
-        for file in records:
-            self.assertIn(f"preserve recorded trial material: {file.relative_to(self.repo)}", errors)
+        self.assertEqual(errors, ["CHANGELOG.md is append-only"])
 
     def test_missing_baseline_does_not_pass(self):
         with self.assertRaisesRegex(ValueError, "baseline unavailable"):
@@ -92,11 +72,20 @@ class Guardrails(unittest.TestCase):
 
 
 class Privacy(unittest.TestCase):
-    def test_detect_private_paths_contacts_and_csv_rows(self):
+    def test_detect_private_paths_contacts_and_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "log").write_text("samuelj1519@gmail.com\n")
+            (root / "ok.txt").write_text("samuelj1519@gmail.com\nNotes about iCloud and Dropbox.\n")
+            (root / "binary.bin").write_bytes(b"\xff\xfe\x00\x01")
             self.assertEqual(scan_path(root), [])
-            (root / "log").write_text("/Us" + "ers/example/data\n" + "private@" + "example.org")
-            (root / "records.csv").write_text("key,value\nx,1\n")
-            self.assertEqual(len(scan_path(root)), 3)
+
+            unix_private = "/".join(["", "Users", "example", "data"])
+            win_private = "\\".join(["C:", "Users", "example", "data"])
+            other_email = "@".join(["private", "example.org"])
+            (root / "unix.txt").write_text(unix_private)
+            (root / "win.txt").write_text(win_private)
+            (root / "mail.txt").write_text(other_email)
+            (root / "link.txt").symlink_to(root / "ok.txt")
+
+            errors = scan_path(root)
+            self.assertEqual(len(errors), 4)

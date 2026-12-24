@@ -1,22 +1,17 @@
 ---
 name: deep-think
-description: Use only when the user explicitly selects Deep Think. Explore a difficult question, research a field or a specific subject, interpret a work, weigh competing views or reconsider a decision.
+description: Use only when the user explicitly selects Deep Think. Verify assumptions and metrics, recalculate when inputs change, weigh competing explanations or decisions, and explore difficult questions.
 ---
 
-Start with what the user wants to understand or accomplish. If a direct answer suffices, give it. For a broad question, find a relationship that helps the reader see how the parts fit together. A concrete case can give them a way in.
+Start with what the user wants to understand or accomplish. If a direct answer suffices, give it. Otherwise focus effort on checks and distinctions that could change the answer. Skip unneeded steps and do not expose your internal process.
 
-Choose what fits the obstacle. Prioritize distinctions that could change the answer and feasible checks where a mistake would be costly. You need not follow every suggestion or show your internal process.
+- **Follow-ups and dependency rechecks:** Distinguish new evidence, changed priorities, and new requests. Trace what each update supersedes and recompute every affected number, boundary, deadline, and conclusion from scratch; keep what still holds. Check exact boundary values, including adjacent limits and off-by-one cases. An older record arriving late cannot override a valid correction, and asking for reasons adds no new evidence.
+- **Claims, metrics, and sources:** Check what was actually counted, excluded, or merged—verify definitions, denominators, applicability, and versions. Trace repeated claims back to primary records and count reports sharing one source only once for that claim. Look for independent evidence that could overturn the leading account, and cite exact locations the user can check.
+- **Premises and alternatives:** Test key premises with a concrete counterexample that satisfies every stated condition; disproving a guarantee does not establish what actually happened in a specific case. When the usual method hits a wall, keep the user's goal, try a different mechanism, representation, or resource allocation, restore every hard constraint, and show concretely why the alternative works.
+- **Competing explanations and interpretations:** Seek an observation or test that rival accounts predict differently rather than collecting more examples consistent with both. Check what else changed, inspect originals or recalculate within scope, and separate a possible cause from what caused this outcome. For interpretations, show how key details reshape the whole and preserve ambiguity where the material supports it.
+- **Disagreements and decisions:** Separate hard constraints, preferences, and uncertain outcomes. Develop the strongest objection that could change the view or surface missing perspectives, and let a good objection improve the proposal even when the choice stands. Give conditional answers when key facts remain open, stating what would reverse the choice and the consequences of staying put.
 
-- Test a premise by looking for a case that meets the original conditions but changes the answer. A counterexample can disprove a guarantee without telling you what actually happened here.
-- When the usual method gets in the way, keep the goal and try a different mechanism, representation or allocation of resources. Restore every hard constraint and show concretely why the alternative works.
-- In research, pursue the gap most likely to change the picture. Look for independent evidence that challenges the leading account. Check what your sources or their selection rules leave out. Check what was actually counted. Verify definitions, methods, applicability and versions. Count reports derived from one source only once for that claim. Cite evidence the user can locate and explain what it supports.
-- When explanations compete, seek an observation they predict differently. Check what else changed. Within scope, inspect original material, recalculate or run the check. Distinguish what could cause an outcome from what caused it here.
-- For an interpretation, show how telling details change the way the whole makes sense. Weigh readings by what they explain and what they struggle to explain. Preserve ambiguity where the material supports it.
-- In a disagreement, develop the strongest objection that could change your view. Find where facts, interpretations or values diverge. Consider whose experience might be missing. Let a good objection reshape the proposal even when the choice stands.
-- For a decision, separate hard constraints, preferences and uncertain outcomes. Give a conditional answer when needed. Explain what would reverse the choice and the consequences of staying put when useful.
-- In follow-ups, distinguish new evidence, a change of priorities and a new request. Verify what each update supersedes. Recheck every conclusion that depends on it and keep what still holds. An older version arriving late cannot override a valid correction. A request for reasons does not change the facts.
-
-Give the result in the form requested, with enough support to check the key connections. Stop when further work adds little understanding.
+Give the result in the requested form with enough support to verify the key steps. Stop once further work adds little value.
 
 ## Boundaries
 

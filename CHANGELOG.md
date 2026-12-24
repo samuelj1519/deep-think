@@ -14,3 +14,10 @@
 - Added three worked examples and a guide to the reasoning behind them.
 - Simplified installation across agents and kept the runtime to a single Markdown file.
 - Added two English comparisons with offline score replays. Preserved the original Chinese study in translation and retired its live collection commands.
+
+## [0.3.0] - 2026-12-24
+
+- Tightened `SKILL.md` around follow-up dependency rechecks, boundary checks, metric and source verification, counterexamples, and competing explanations while preserving `## Boundaries` verbatim.
+- Simplified `scripts/export_deep_think.py` to avoid opening ancestor directories from `/`, fixing sandboxed and macOS `/tmp` exports, and expanded frontmatter validation to accept standard Agent Skills metadata.
+- Removed bulky historical synthetic trial archives (`trials/`), outdated revision-4 design docs, retired runner dead code, and local tool config from the main branch; historical v0.1.0–v0.2.0 trial records remain preserved in Git tag `v0.2.0`.
+- Streamlined repository guardrails, privacy checks, documentation, tests, and CI.

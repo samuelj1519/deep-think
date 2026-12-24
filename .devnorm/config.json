@@ -1,5 +1,0 @@
-{
-  "quickCmd": ["python3.12", "scripts/build.py", "--check"],
-  "fullCmd": ["python3.12", "-m", "unittest", "discover", "-s", "tests", "-v"],
-  "targetBranches": ["main"]
-}
