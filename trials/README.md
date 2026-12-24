@@ -1,12 +1,27 @@
 # Reproduce the trial scores
 
-The [original trial](results.md) used Chinese prompts, answers, and skill text. The [English translations](translation.md) let you inspect the cases and recompute scores from the recorded judgments. All times, token counts, and judgments describe the Chinese runs. Testing the current [Deep Think skill](../SKILL.md) requires a fresh experiment.
+Start with the [follow-up pilot](distinction/README.md). It traces the few cases where the native agent and the current skill differed across a conversation. [Replay it offline](distinction/README.md#replay) to check strict passes and disputed judgments separately.
+
+The [paired English study](value/README.md) compares the native agent, a short instruction and two skill versions on fresh tasks, then checks one revision on reserved questions. See its [scoring rules](value/PLAN.md) and [offline commands](value/README.md#how-to-check-the-numbers).
+
+Both English studies used the exact text released as v0.2.0 under label D. Their reports describe the version at the time of testing. The letters refer to treatments within each study. Replay both comparisons from the repository root with Python 3.12. No network or model account is needed.
+
+```sh
+python3 -m trials.distinction.replay | diff -u trials/distinction/score.json -
+python3 -m trials.value.replay | diff -u trials/value/score.json -
+```
+
+No diff means the stored judgments reproduce the scores. The replay cannot verify that a judge was right or predict a person's experience. Use fresh cases for new comparisons.
+
+## Original Chinese study
+
+The [original trial](results.md) used Chinese prompts, answers, and skill text. The [English translations](translation.md) let you inspect the cases and recompute scores from the recorded judgments. All times, token counts, and judgments describe the Chinese runs. The English studies above used separate questions and evaluated the [current skill](../SKILL.md).
 
 The registered plans preserve the source layout used during the experiment. For the current installation, follow the [installation guide](../docs/install.md).
 
 ## Offline replay
 
-Run these commands from the repository root with Python 3.12. They need no account or network. The first prints anonymous pilot answers. Both comparisons should produce no diff.
+For the earlier study, the first command prints anonymous pilot answers. Both score comparisons should produce no diff.
 
 ```sh
 python3 trials/bench.py blind trials/pilot/run.json
@@ -34,23 +49,4 @@ All four [pilot sessions](pilot/run.json) finished with zero recorded tool event
 
 One easy pair cannot establish an advantage or estimate statistical power.
 
-## Optional new trial
-
-A live run consumes ChatGPT subscription quota. Use an authorized budget, a trusted isolated host, and fresh self-contained synthetic questions. Reserve published cases for replay and debugging. Follow the [evaluation protocol](../docs/research/acceptance-v4.md) and fix independent criteria before running.
-
-Use a JSON object mapping paired IDs such as `f1a` and `f1b` to questions. Choose a new output directory and unused filenames. These commands illustrate the two pilot arms.
-
-```sh
-python3 trials/bench.py run NEW_PROBLEMS.json NEW_DIR --arms native short --seed 4401 --jobs 2
-python3 trials/bench.py blind NEW_DIR/run.json > NEW_DIR/answers.json
-```
-
-Give only the questions, criteria, and anonymous answers to a reviewer who neither wrote nor answered the questions. For each random ID, record a boolean `pass` and a nonempty `reason` in `NEW_DIR/labels.json`. Omit unresolved judgments. Freeze the labels before revealing the arms. Wording may still give clues.
-
-```sh
-python3 trials/bench.py score NEW_DIR/run.json NEW_DIR/labels.json
-```
-
-The runner saves the allocation, prompts, final answers, usage, and tool event types. Failed calls retain the error type. A `start.json` without a `result.json` means the outcome is unknown. Investigate before any retry. Digests detect accidental edits but cannot authenticate a rewritten record.
-
-`wall_seconds` counts overlapping intervals once per arm and question type, including waits and objections. `attempt_seconds` sums elapsed times. Separate review, development, and subscription costs are outside these figures. See [loading checks](loading.md) for the limits of host isolation.
+The live collection commands were retired. The [original design](../docs/design-v4.md) and [evaluation plan](../docs/research/acceptance-v4.md) describe the earlier work.

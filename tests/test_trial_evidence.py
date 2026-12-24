@@ -28,15 +28,24 @@ class Evidence(unittest.TestCase):
 
     def test_release_checksums(self):
         version = (ROOT / "VERSION").read_text().strip()
-        if version != "0.1.0":
-            self.skipTest("the translation table identifies the initial release only")
         notes = (ROOT / "trials/translation.md").read_text()
-        skill = (ROOT / "SKILL.md").read_bytes()
+        if version == "0.1.0":
+            skill = (ROOT / "SKILL.md").read_bytes()
+        else:
+            skill = bench.read(ROOT / "trials/value/study.json")["texts"]["C"].encode()
         removed = b"- When every option seems blocked"
         cut = b"".join(line for line in skill.splitlines(True) if not line.startswith(removed))
         self.assertNotEqual(cut, skill)
         self.assertIn(f"| English v0.1.0 release skill | `{digest(skill)}` |", notes)
         self.assertIn(digest(cut), notes)
+
+    def test_english_studies_identify_the_same_release(self):
+        paired = bench.read(ROOT / "trials/value/study.json")
+        followup = bench.read(ROOT / "trials/distinction/study.json")
+        tested = paired["texts"]["D"].encode()
+        self.assertEqual(digest(tested), followup["skill"])
+        if (ROOT / "VERSION").read_text().strip() == "0.2.0":
+            self.assertEqual((ROOT / "SKILL.md").read_bytes(), tested)
 
     def test_comparison_and_frozen_inputs(self):
         plan = (ROOT / "trials/plan-b.md").read_text()

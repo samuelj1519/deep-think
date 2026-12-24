@@ -1,8 +1,24 @@
 # Try Deep Think
 
-Select `deep-think` using your agent's skill picker or invocation syntax. Try the first three prompts in the same conversation. These fictional examples illustrate how the skill works. For measured results, see the [trial report](../trials/results.md).
+Select `deep-think` using your agent's skill picker or invocation syntax. These fictional examples are edited illustrations. For unedited replies and judgments, see the [English studies](../trials/README.md).
+
+## Longer reads
+
+- [What crosses the seam?](works/research.md) brings ten short documents together into an introduction to a fictional field. The source files follow the essay.
+- [Who gets to choose at the Saturday dance?](works/discussion.md) follows a disagreement from the first proposal to the words the caller will say.
+- [Leave that hinge](works/reading.md) returns to the beginning of a story after hearing its last line.
+
+## Can three readers have a discussion?
+
+> Three people each read at least two of the same three articles. Must there be an article everyone read? Can we still get everyone into a discussion without assigning more reading?
+
+**Sample answer**
+
+No single article is guaranteed. The three readers could have read AB, BC, and AC. But every pair must share at least one article. Let two readers discuss their common article, then rotate in the third reader for a second exchange. If everyone has to discuss the same article, check their reading lists first.
 
 ## How much would we save on posters?
+
+Try these three prompts in the same conversation.
 
 ### Check the claim
 

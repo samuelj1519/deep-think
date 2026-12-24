@@ -1,23 +1,16 @@
 # Contributing to Deep Think
 
-A useful contribution often starts with a small question that exposed a mistake. Share a synthetic example, the answer you expected, and the observation that would settle the issue. A useful counterexample can be just a few lines.
+Start with a question where the answer missed something that mattered. In a [public issue](https://github.com/samuelj1519/deep-think/issues), give an invented example, what went wrong and how someone could check a better answer. Report sensitive problems [privately](SECURITY.md). Never include private conversations, account details, local paths or credentials.
 
-Use [issues](https://github.com/samuelj1519/deep-think/issues) for reproducible cases and proposals. Follow the [private reporting instructions](SECURITY.md) for sensitive issues. Use respectful language and focus feedback on the evidence.
+## What belongs here
 
-## Where to make a change
+- The root [SKILL.md](SKILL.md) is the entire runtime. Keep selection explicit, the guidance domain independent and the final boundaries intact. Explain which judgment your change improves and give a nearby example where a direct answer is enough.
+- [Examples](docs/examples.md) show how to use the skill. Label edited examples and distinguish them from recorded outcomes. Keep the [README](README.md) focused on trying the skill, installing it and understanding the limits of the evidence.
+- [Trials](trials/README.md) preserve the original language, questions, judgments, measurements and scores of published experiments. Use new synthetic cases for new claims. Keep exploratory runs and their tooling out of the distribution. Live experiments require separate permission and a budget.
 
-| Goal | Location |
-|---|---|
-| Improve the reasoning guidance | [SKILL.md](SKILL.md) |
-| Improve onboarding or show a worked example | [README](README.md), [installation](docs/install.md), [examples](docs/examples.md) |
-| Change how the skill is exported or packaged | [scripts](scripts/) and [tests](tests/) |
-| Reproduce an existing result or plan a new study | [Trial guide](trials/README.md) and [evaluation plan](docs/research/acceptance-v4.md) |
+## Check a change
 
-Keep the skill short, domain-independent, and usable on its own. Explain which decision a proposed change improves and give a nearby case where a direct answer should still suffice. Leave private data, host-specific setup, and engineering procedures out of the skill.
-
-## Check your work
-
-Use Git and Python 3.12 on macOS or Linux. The build and offline tests use the standard library and require no model account. From the repository root, run the following.
+Use Git and Python 3.12 on macOS or Linux. Run these commands from the repository root. The tests and [score replays](trials/README.md) use the standard library and need no model account.
 
 ```sh
 python3 scripts/build.py --check
@@ -27,16 +20,13 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 ```
 
-The guardrail check compares the working tree with `origin/main`. In a fork, fetch the upstream branch and use `--base upstream/main` if that is your reviewed baseline. Preserve the skill's final boundaries, frozen study material, and existing changelog entries.
+The guard compares against `origin/main`. In a fork, fetch the upstream branch and use `--base upstream/main` if that is your reviewed baseline. Inspect the diff for unintended data. When fixing a bug, include a failing example and a valid neighboring case.
 
-The build writes a ZIP and `SHA256SUMS` to `dist/`. The ZIP must unpack to one regular file identical to the root skill. The MIT notice travels in the ZIP comment.
+In your pull request, describe the user impact, checks run and limitations. Use your own Git identity and contribute only material you can share under the [MIT License](LICENSE).
 
-## Evidence and privacy
+## Release checklist for maintainers
 
-- Use invented, self-contained cases. Keep private conversations, personal details, local paths, and credentials out of reports and commits. Review your diff manually as well as running the automated check.
-- Keep original questions, judgments, language attribution, and scores fixed. Use new fixtures for a new study. Never edit a result to support a change.
-- [Offline replay](trials/README.md#offline-replay) verifies the calculations. Live experiments require independent criteria, permission, and a separate budget. Do not run them as part of a routine contribution.
-
-## Submit a pull request
-
-Keep the change focused. Include the problem, a reproducible example, the checks you ran, and any untested assumptions. For a behavior change, show what improved and what stayed the same. Use your own Git identity. Submit only material you can contribute under the [MIT License](LICENSE).
+1. Confirm the skill matches the version under review. For 0.2.0, keep the tested English text and three worked examples, preserve the original Chinese study in translation and include the two English comparisons with offline replays. Archive unpublished development experiments separately before removing their working copies. Keep historical evidence and safeguards intact.
+2. Update `VERSION`, the [installation guide](docs/install.md), README links and release notes. Append to [CHANGELOG.md](CHANGELOG.md). Check both the multi-agent installation command and the manual download path.
+3. Obtain independent review and verify the exact source in a clean copy. Run the checks above. Verify that the export and ZIP contain only the regular file `deep-think/SKILL.md`, byte-identical to the root file. Check the ZIP comment against `LICENSE` and the archive against `dist/SHA256SUMS`.
+4. Publish the reviewed commit on `main` with its annotated version tag. Confirm both refs and CI before publishing a GitHub release with the versioned ZIP and checksum file. Download both assets and verify them again. Stop on mismatches and check the remote state before retrying any interrupted publication.

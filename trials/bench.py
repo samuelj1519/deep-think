@@ -1,20 +1,15 @@
-"""Run isolated, fixed-material trials. Read trials/README.md before running."""
+"""Inspect or rescore the original fixed-material trial offline."""
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
-import random
-import secrets
 import subprocess
-import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 if __package__:
-    from .scoring import blind, score, validate_allocation
+    from .scoring import blind, score
 else:
-    from scoring import blind, score, validate_allocation
+    from scoring import blind, score
 
 INPUT, OUTPUT, SECONDS = 42000, 4800, 120
 SHORT = "Find the one thing most likely to change the answer and verify it if you can. If the current approach is constrained, try another based on a different principle."
@@ -153,90 +148,16 @@ def attempt(arm, question, respond):
     return row
 
 
-def isolated(codex, prompt, remaining, skill=None):
-    with tempfile.TemporaryDirectory() as directory:
-        root = Path(directory)
-        work = root / "work"
-        work.mkdir()
-        env = os.environ.copy()
-        for key in ("OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"):
-            env.pop(key, None)
-        env.setdefault("CODEX_HOME", str(Path.home() / ".codex"))
-        env.update(HOME=directory, XDG_CONFIG_HOME=str(root / ".config"), PWD=str(work))
-        if skill is not None:
-            target = root / ".agents/skills/deep-think"
-            target.mkdir(parents=True)
-            (target / "SKILL.md").write_bytes(skill)
-        result = subprocess.run([codex, *ARGS], input=prompt, text=True, capture_output=True,
-                                check=True, cwd=work, env=env, timeout=remaining)
-        return parse(result.stdout)
-
-
-def execute(args):
-    skill = None
-    if ("skill" in args.arms) != bool(args.skill):
-        raise ValueError("supply --skill only for the skill arm")
-    if args.skill:
-        skill = (Path(args.skill) / "SKILL.md").read_bytes()
-    version = subprocess.check_output([args.codex, "--version"], text=True).strip()
-    auth = subprocess.run([args.codex, "login", "status"], text=True, capture_output=True, check=True)
-    if "Logged in using ChatGPT" not in auth.stdout + auth.stderr:
-        raise ValueError("ChatGPT subscription required")
-    run = dict(problems=read(args.problems), arms=args.arms, open=args.open, records=[],
-               protocol=dict(LIMITS, seed=args.seed, version=version, jobs=args.jobs,
-                             skill=hashlib.sha256(skill).hexdigest() if skill is not None else None))
-    validate_allocation(run)
-    rng = random.Random(args.seed)
-    cases = sorted(run["problems"])
-    rng.shuffle(cases)
-    order = [(case, arm) for case in cases for arm in rng.sample(args.arms, len(args.arms))]
-    root = Path(args.dest)
-    root.mkdir()
-    (root / "allocation.json").write_text(dump(seal(dict(run, order=order))))
-
-    def dispatch(pair):
-        case, arm = pair
-        uid = secrets.token_hex(8)
-        log = root / uid
-        log.mkdir()
-        (log / "start.json").write_text(dump(dict(case=case, arm=arm, id=uid)))
-
-        def respond(prompt, seconds):
-            return isolated(args.codex, prompt, seconds, skill if arm == "skill" else None)
-
-        result = dict(attempt(arm, run["problems"][case], respond), case=case, arm=arm, id=uid)
-        (log / "result.json").write_text(dump(seal(result)))
-        return result
-
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        run["records"] = list(pool.map(dispatch, order))
-    (root / "run.json").write_text(dump(seal(run)) + "\n")
-    for row in run["records"]:
-        print(row["case"], row["arm"], row["status"], row["input"], row["output"])
-
-
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
-    run = cmds.add_parser("run")
-    run.add_argument("problems")
-    run.add_argument("dest")
-    run.add_argument("--arms", choices=["native", "short", "skill", "opponent"], nargs="+", required=True)
-    run.add_argument("--open", nargs="+", default=[])
-    run.add_argument("--seed", type=int, required=True)
-    run.add_argument("--jobs", type=int, default=1)
-    run.add_argument("--codex", default="codex")
-    run.add_argument("--skill")
     cmds.add_parser("blind").add_argument("run")
     report = cmds.add_parser("score")
     report.add_argument("run")
     report.add_argument("labels")
     args = cli.parse_args()
-    if args.action == "run":
-        execute(args)
-    else:
-        data = verify(read(args.run))
-        print(dump(blind(data) if args.action == "blind" else score(data, read(args.labels))))
+    data = verify(read(args.run))
+    print(dump(blind(data) if args.action == "blind" else score(data, read(args.labels))))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,626 @@
+{
+  "all_three": {
+    "A": 4,
+    "B": 3,
+    "C": 4,
+    "D": 4
+  },
+  "main": {
+    "A": {
+      "adequate": 30,
+      "input": 333247,
+      "n": 30,
+      "output": 7733,
+      "over_length": 1,
+      "per_success": [
+        9650.72,
+        266.66,
+        13.58
+      ],
+      "seconds": 393.7,
+      "serious_flags": 0,
+      "strict": 29,
+      "uncached": 279871,
+      "words": 3239
+    },
+    "B": {
+      "adequate": 29,
+      "input": 334707,
+      "n": 30,
+      "output": 8587,
+      "over_length": 3,
+      "per_success": [
+        10003.19,
+        330.27,
+        15.55
+      ],
+      "seconds": 404.18,
+      "serious_flags": 0,
+      "strict": 26,
+      "uncached": 260083,
+      "words": 3426
+    },
+    "BA": {
+      "bootstrap_net_count": [
+        -6,
+        0
+      ],
+      "by_group": {
+        "D": [
+          0,
+          0,
+          6
+        ],
+        "L": [
+          0,
+          1,
+          6
+        ],
+        "O": [
+          0,
+          0,
+          6
+        ],
+        "P": [
+          0,
+          2,
+          6
+        ],
+        "R": [
+          0,
+          0,
+          6
+        ]
+      },
+      "judge_net": [
+        0,
+        -3
+      ],
+      "labels": {
+        "contested": 3,
+        "loss": 3,
+        "tie": 24
+      },
+      "n": 30,
+      "net": -3,
+      "uncapped": {
+        "contested": 3,
+        "loss": 1,
+        "tie": 26
+      },
+      "words_on_ties": [
+        2654,
+        2534
+      ]
+    },
+    "C": {
+      "adequate": 30,
+      "input": 352815,
+      "n": 30,
+      "output": 7601,
+      "over_length": 1,
+      "per_success": [
+        9107.28,
+        262.1,
+        13.02
+      ],
+      "seconds": 377.66,
+      "serious_flags": 0,
+      "strict": 29,
+      "uncached": 264111,
+      "words": 3386
+    },
+    "CB": {
+      "bootstrap_net_count": [
+        -1,
+        5
+      ],
+      "by_group": {
+        "D": [
+          0,
+          1,
+          6
+        ],
+        "L": [
+          1,
+          0,
+          6
+        ],
+        "O": [
+          0,
+          0,
+          6
+        ],
+        "P": [
+          2,
+          0,
+          6
+        ],
+        "R": [
+          0,
+          0,
+          6
+        ]
+      },
+      "judge_net": [
+        2,
+        5
+      ],
+      "labels": {
+        "contested": 3,
+        "loss": 1,
+        "tie": 23,
+        "win": 3
+      },
+      "n": 30,
+      "net": 2,
+      "uncapped": {
+        "contested": 3,
+        "loss": 1,
+        "tie": 24,
+        "win": 2
+      },
+      "words_on_ties": [
+        2546,
+        2544
+      ]
+    },
+    "D": {
+      "adequate": 30,
+      "input": 357412,
+      "n": 30,
+      "output": 7863,
+      "over_length": 2,
+      "per_success": [
+        9217.29,
+        280.82,
+        13.78
+      ],
+      "seconds": 385.84,
+      "serious_flags": 0,
+      "strict": 28,
+      "uncached": 258084,
+      "words": 3403
+    },
+    "DA": {
+      "bootstrap_net_count": [
+        -2,
+        6
+      ],
+      "by_group": {
+        "D": [
+          1,
+          0,
+          6
+        ],
+        "L": [
+          0,
+          0,
+          6
+        ],
+        "O": [
+          1,
+          0,
+          6
+        ],
+        "P": [
+          1,
+          1,
+          6
+        ],
+        "R": [
+          0,
+          0,
+          6
+        ]
+      },
+      "judge_net": [
+        1,
+        1
+      ],
+      "labels": {
+        "contested": 2,
+        "loss": 1,
+        "tie": 24,
+        "win": 3
+      },
+      "n": 30,
+      "net": 2,
+      "uncapped": {
+        "contested": 2,
+        "tie": 25,
+        "win": 3
+      },
+      "words_on_ties": [
+        2694,
+        2546
+      ]
+    },
+    "DB": {
+      "bootstrap_net_count": [
+        -1,
+        6
+      ],
+      "by_group": {
+        "D": [
+          0,
+          1,
+          6
+        ],
+        "L": [
+          1,
+          0,
+          6
+        ],
+        "O": [
+          1,
+          0,
+          6
+        ],
+        "P": [
+          1,
+          0,
+          6
+        ],
+        "R": [
+          0,
+          0,
+          6
+        ]
+      },
+      "judge_net": [
+        1,
+        4
+      ],
+      "labels": {
+        "contested": 3,
+        "loss": 1,
+        "tie": 23,
+        "win": 3
+      },
+      "n": 30,
+      "net": 2,
+      "uncapped": {
+        "contested": 3,
+        "loss": 1,
+        "tie": 24,
+        "win": 2
+      },
+      "words_on_ties": [
+        2589,
+        2571
+      ]
+    },
+    "DC": {
+      "bootstrap_net_count": [
+        -4,
+        2
+      ],
+      "by_group": {
+        "D": [
+          0,
+          0,
+          6
+        ],
+        "L": [
+          0,
+          0,
+          6
+        ],
+        "O": [
+          1,
+          1,
+          6
+        ],
+        "P": [
+          0,
+          1,
+          6
+        ],
+        "R": [
+          0,
+          0,
+          6
+        ]
+      },
+      "judge_net": [
+        -1,
+        -1
+      ],
+      "labels": {
+        "loss": 2,
+        "tie": 27,
+        "win": 1
+      },
+      "n": 30,
+      "net": -1,
+      "uncapped": {
+        "loss": 2,
+        "tie": 27,
+        "win": 1
+      },
+      "words_on_ties": [
+        3037,
+        3034
+      ]
+    }
+  },
+  "repeat": {
+    "A": {
+      "adequate": 10,
+      "input": 111030,
+      "n": 10,
+      "output": 2575,
+      "over_length": 1,
+      "per_success": [
+        7927.78,
+        286.11,
+        15.37
+      ],
+      "seconds": 138.31,
+      "serious_flags": 0,
+      "strict": 9,
+      "uncached": 71350,
+      "words": 1162
+    },
+    "B": {
+      "adequate": 9,
+      "input": 111514,
+      "n": 10,
+      "output": 2799,
+      "over_length": 0,
+      "per_success": [
+        7256.22,
+        311.0,
+        14.08
+      ],
+      "seconds": 126.74,
+      "serious_flags": 1,
+      "strict": 9,
+      "uncached": 65306,
+      "words": 1200
+    },
+    "C": {
+      "adequate": 10,
+      "input": 117561,
+      "n": 10,
+      "output": 2645,
+      "over_length": 1,
+      "per_success": [
+        6747.67,
+        293.89,
+        12.91
+      ],
+      "seconds": 116.23,
+      "serious_flags": 0,
+      "strict": 9,
+      "uncached": 60729,
+      "words": 1180
+    },
+    "D": {
+      "adequate": 10,
+      "input": 119069,
+      "n": 10,
+      "output": 2901,
+      "over_length": 0,
+      "per_success": [
+        5878.1,
+        290.1,
+        13.67
+      ],
+      "seconds": 136.69,
+      "serious_flags": 0,
+      "strict": 10,
+      "uncached": 58781,
+      "words": 1181
+    }
+  },
+  "valid": {
+    "B": {
+      "adequate": 10,
+      "input": 111667,
+      "n": 10,
+      "output": 2890,
+      "over_length": 1,
+      "per_success": [
+        4912.33,
+        321.11,
+        15.0
+      ],
+      "seconds": 134.97,
+      "serious_flags": 0,
+      "strict": 9,
+      "uncached": 44211,
+      "words": 1278
+    },
+    "D": {
+      "adequate": 10,
+      "input": 119221,
+      "n": 10,
+      "output": 2918,
+      "over_length": 1,
+      "per_success": [
+        10473.44,
+        324.22,
+        14.34
+      ],
+      "seconds": 129.06,
+      "serious_flags": 0,
+      "strict": 9,
+      "uncached": 94261,
+      "words": 1265
+    },
+    "DB": {
+      "bootstrap_net_count": [
+        0,
+        0
+      ],
+      "by_group": {
+        "D": [
+          0,
+          0,
+          2
+        ],
+        "L": [
+          0,
+          0,
+          2
+        ],
+        "O": [
+          0,
+          0,
+          2
+        ],
+        "P": [
+          0,
+          0,
+          2
+        ],
+        "R": [
+          0,
+          0,
+          2
+        ]
+      },
+      "judge_net": [
+        1,
+        0
+      ],
+      "labels": {
+        "contested": 1,
+        "tie": 9
+      },
+      "n": 10,
+      "net": 0,
+      "uncapped": {
+        "contested": 1,
+        "tie": 9
+      },
+      "words_on_ties": [
+        1134,
+        1145
+      ]
+    },
+    "E": {
+      "adequate": 10,
+      "input": 117617,
+      "n": 10,
+      "output": 2855,
+      "over_length": 1,
+      "per_success": [
+        5573.44,
+        317.22,
+        14.24
+      ],
+      "seconds": 128.17,
+      "serious_flags": 0,
+      "strict": 9,
+      "uncached": 50161,
+      "words": 1263
+    },
+    "EB": {
+      "bootstrap_net_count": [
+        -2,
+        0
+      ],
+      "by_group": {
+        "D": [
+          0,
+          0,
+          2
+        ],
+        "L": [
+          0,
+          1,
+          2
+        ],
+        "O": [
+          0,
+          0,
+          2
+        ],
+        "P": [
+          0,
+          0,
+          2
+        ],
+        "R": [
+          0,
+          0,
+          2
+        ]
+      },
+      "judge_net": [
+        0,
+        -1
+      ],
+      "labels": {
+        "contested": 1,
+        "loss": 1,
+        "tie": 8
+      },
+      "n": 10,
+      "net": -1,
+      "uncapped": {
+        "contested": 1,
+        "loss": 1,
+        "tie": 8
+      },
+      "words_on_ties": [
+        1014,
+        1017
+      ]
+    },
+    "ED": {
+      "bootstrap_net_count": [
+        -2,
+        0
+      ],
+      "by_group": {
+        "D": [
+          0,
+          0,
+          2
+        ],
+        "L": [
+          0,
+          1,
+          2
+        ],
+        "O": [
+          0,
+          0,
+          2
+        ],
+        "P": [
+          0,
+          0,
+          2
+        ],
+        "R": [
+          0,
+          0,
+          2
+        ]
+      },
+      "judge_net": [
+        -1,
+        -1
+      ],
+      "labels": {
+        "loss": 1,
+        "tie": 9
+      },
+      "n": 10,
+      "net": -1,
+      "uncapped": {
+        "loss": 1,
+        "tie": 9
+      },
+      "words_on_ties": [
+        1140,
+        1140
+      ]
+    }
+  }
+}

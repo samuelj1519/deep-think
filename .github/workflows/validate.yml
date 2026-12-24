@@ -32,6 +32,8 @@ jobs:
       - name: Reproduce published scores offline
         shell: bash
         run: |
+          python3 -m trials.distinction.replay | diff -u trials/distinction/score.json -
+          python3 -m trials.value.replay | diff -u trials/value/score.json -
           python3 trials/bench.py score trials/pilot/run.json trials/pilot/labels.json |
             diff -u trials/pilot/score.json -
           python3 trials/compare.py trials/evidence/four.json trials/evidence/four-labels.json \

@@ -107,4 +107,4 @@ python3 -m unittest discover -s tests -p test_comparison.py
 python3 -m unittest discover -s tests -p test_export.py
 ```
 
-For online entry points, see [bench.py](bench.py) and [probes.py](probes.py). Run them only with authorization and an available budget. The autonomous search script reads reviewed synthetic questions from this repository and requires trusted inputs. Never substitute a private directory.
+The original [online collection tools](https://github.com/samuelj1519/deep-think/tree/v0.1.0/trials) are preserved with v0.1.0. Use the [offline replay](README.md#offline-replay) to check the recorded scores.

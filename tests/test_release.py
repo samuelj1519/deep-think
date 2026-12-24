@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Release(unittest.TestCase):
+    def test_release_links_use_the_packaged_version(self):
+        version = (ROOT / "VERSION").read_text().strip()
+        base = "https://github.com/samuelj1519/deep-think"
+        for file in ("README.md", "docs/install.md"):
+            guide = (ROOT / file).read_text()
+            self.assertIn(f"npx skills add {base}/raw/v{version}/SKILL.md", guide)
+            for name in (f"deep-think-{version}.zip", "SHA256SUMS"):
+                self.assertIn(f"{base}/releases/download/v{version}/{name}", guide)
+        self.assertIn(f"## [{version}] - ", (ROOT / "CHANGELOG.md").read_text())
+
     def test_archive_reproduces_the_root_skill_and_notice(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp).resolve() / "deep-think"

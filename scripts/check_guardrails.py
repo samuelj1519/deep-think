@@ -9,6 +9,8 @@ SKILL = "SKILL.md"
 FROZEN = (
     "trials/plan-a.md", "trials/plan-b.md", "trials/translation.md",
     "trials/behavior.json", "trials/pilot", "trials/evidence",
+    "trials/value/PLAN.md", "trials/value/study.json", "trials/value/score.json",
+    "trials/distinction/study.json", "trials/distinction/score.json",
 )
 
 

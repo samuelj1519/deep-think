@@ -1,18 +1,18 @@
 # Install Deep Think
 
-Choose one installation method. The host needs only `deep-think/SKILL.md`. Review the [skill](../SKILL.md) and check for an existing copy before installing.
+Choose one method. The installed skill is a single file at `deep-think/SKILL.md`. Check for an existing copy in your project and user settings first.
 
 ## Install with npx
 
-With Node.js and npm installed, open the target project and run the [skills CLI](https://github.com/vercel-labs/skills) against the versioned file.
+With Node.js and npm installed, open your project and run the [skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx skills add https://github.com/samuelj1519/deep-think/raw/v0.1.0/SKILL.md
+npx skills add https://github.com/samuelj1519/deep-think/raw/v0.2.0/SKILL.md
 ```
 
-Review the proposed scope and targets before confirming. The CLI can write a project-level `skills-lock.json`. Add `--global` for a user-wide installation. To choose a specific target, append the corresponding option below.
+Review the scope and targets before confirming. Append `--global` for a user-wide installation or `--agent` followed by a target below to select an agent. A project install can create or update `skills-lock.json`.
 
-| Agent | Optional flag | Project directory used by the CLI |
+| Agent | Optional flag | Project folder |
 |---|---|---|
 | Antigravity CLI | `--agent antigravity-cli` | `.agents/skills/deep-think/` |
 | Claude Code | `--agent claude-code` | `.claude/skills/deep-think/` |
@@ -20,50 +20,42 @@ Review the proposed scope and targets before confirming. The CLI can write a pro
 | Cursor | `--agent cursor` | `.agents/skills/deep-think/` |
 | Gemini CLI | `--agent gemini-cli` | `.agents/skills/deep-think/` |
 
-We checked the interactive command and each of these five targets separately in empty projects with `skills` 1.12.2. Each skill directory contained just `SKILL.md`, identical to the published file. These checks cover installation. Each host controls discovery and execution. See the [CLI's supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for other targets.
+These are project destinations for `skills` 1.12.2. Several agents share a directory, so one copy may be visible to more than one agent. Check [other targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) in the CLI documentation. Installation alone does not establish that the host loaded the skill.
 
 ### Which GitHub URL should I use?
 
-The [CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) accepts repository names, file downloads, and archives. For this project we verified these differences with version 1.12.2.
-
-| Source passed to `npx skills add` | Installed content |
-|---|---|
-| `https://github.com/samuelj1519/deep-think/raw/v0.1.0/SKILL.md` | Only the v0.1.0 skill |
-| `https://github.com/samuelj1519/deep-think/raw/main/SKILL.md` | Only the skill from the default branch |
-| `samuelj1519/deep-think` or `https://github.com/samuelj1519/deep-think` | The repository, including tests and trial data |
-
-The CLI copies the skill directory when installing from a repository. In Deep Think, that directory is the repository root. The `--skill deep-think` option selects a skill by name and does not filter its files. Use the download path with `/raw/` for one file. A GitHub page with `/blob/` also installed the whole repository in our test. [Check discovery](#check-discovery) after installation.
+The versioned `/raw/` URL above downloads just the skill. The shorthand `npx skills add samuelj1519/deep-think` follows the default branch and can copy the entire repository, including tests and research data, because the root is the skill directory. Use the versioned file for a minimal installation.
 
 ## Install from the release ZIP
 
-Use the [release ZIP](https://github.com/samuelj1519/deep-think/releases/download/v0.1.0/deep-think-0.1.0.zip) for a manual installation. GitHub's source archives also contain the evaluation data and development tools.
+Download [deep-think-0.2.0.zip](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/deep-think-0.2.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.2.0/SHA256SUMS) into an empty folder. GitHub's automatic source archives include the whole project.
 
 ### Verify the download
 
-Save the ZIP and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.1.0/SHA256SUMS) from the same release into a fresh directory. On macOS or Linux, run the following there.
+On macOS or Linux, open the download folder and run the following commands.
 
 ```sh
 shasum -a 256 -c SHA256SUMS &&
-unzip -Z1 deep-think-0.1.0.zip
+unzip -Z1 deep-think-0.2.0.zip
 ```
 
-On Linux you can also use `sha256sum -c SHA256SUMS`. Stop if verification fails or if the listing contains anything other than `deep-think/SKILL.md`. On Windows, compare `Get-FileHash .\deep-think-0.1.0.zip -Algorithm SHA256` with the checksum in the file.
+Linux also supports `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash .\deep-think-0.2.0.zip -Algorithm SHA256` with the checksum and inspect the ZIP contents.
 
-Extract into an empty folder. Read the skill before enabling it. If redistributing it, retain the [MIT notice](../LICENSE). The ZIP also stores the full notice in its archive comment, visible with `unzip -z deep-think-0.1.0.zip`.
+Stop if the checksum fails or the listing contains anything other than `deep-think/SKILL.md`. Extract into an empty folder and review the file. Keep the [MIT notice](../LICENSE) when redistributing the skill. The archive comment contains the full notice.
 
 ### Choose one location
 
-Use the project path in the [table above](#install-with-npx) or your host's documented user-wide skills location. Preserve the folder name and keep a single copy. For example, a project installation for Claude Code should contain `.claude/skills/deep-think/SKILL.md`. Avoid an extra nested `deep-think/` directory.
+Copy the extracted `deep-think` folder into your agent's skills directory. For a project install, use the [table above](#install-with-npx) to check the final path. For example, Claude Code should see `.claude/skills/deep-think/SKILL.md`. Avoid nesting another `deep-think` folder inside it.
 
 ## Check discovery
 
-Open the target project and look for `deep-think` in your agent's skill picker. Select it explicitly and try a question from the [examples](examples.md). Invocation syntax varies by host. For example, in the [Codex CLI](https://developers.openai.com/codex/skills/) you can type `$deep-think`. The historical [loading checks](../trials/loading.md) cover Codex only.
+Open the project in your agent, select `deep-think` explicitly and try an [example](examples.md). Invocation varies by host. In Codex CLI, type `$deep-think` followed by the question.
 
-If the entry is missing, check the spelling and directory depth, then restart Codex. If you see multiple entries, check both project and user locations. A correct answer alone cannot identify which copy loaded.
+If the skill is missing, check the directory depth and installation scope, then reopen the agent. If it appears twice, check for project and user copies. A plausible answer alone cannot tell you which file loaded.
 
 ## Export from source
 
-From the repository root on macOS or Linux with Python 3.12, create a temporary export for inspection.
+On macOS or Linux with Python 3.12, run these commands from the root of a trusted checkout. They create an empty staging directory for the export.
 
 ```sh
 stage="$(mktemp -d)" &&
@@ -73,10 +65,12 @@ cmp SKILL.md "$stage/deep-think/SKILL.md" &&
 printf '%s\n' "$stage/deep-think"
 ```
 
-The [exporter](../scripts/export_deep_think.py) reads only the root [SKILL.md](../SKILL.md). It needs a trusted, empty parent directory and refuses links, parent traversal, and overwrites. Use a fresh staging directory after any interrupted export. Copy the verified folder into the location you chose above.
+The [exporter](../scripts/export_deep_think.py) refuses links, parent traversal and overwrites. After an interruption, use a fresh directory. Copy the verified folder as described [above](#choose-one-location).
 
 ## Update or remove
 
-To update, verify the new download and compare the files. Keep any local edits outside the skill search path before replacing your copy. To uninstall, remove only the `deep-think` folder you installed and confirm it disappears from the selector. Other skills and host settings can stay in place.
+Keep a backup of local edits outside the skill search path. To update a pinned installation, review the new version and repeat your original installation method with its new URL or archive.
+
+For a CLI install, run `npx skills remove deep-think` in the original project. Match the original `--agent` or `--global` options where applicable. Review the targets and any lockfile change. For a manual install, remove only the folder you copied. Removing a shared directory affects every agent that reads it. Check that the entry disappears and other skills are still available.
 
 [Back to the README](../README.md)

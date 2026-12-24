@@ -2,7 +2,7 @@
 
 2026-12-23 · Design proposal · [Evaluation plan and engineering boundaries](research/acceptance-v4.md)
 
-This document records the proposal that led to the [current skill](../SKILL.md). The [subsequent trials](../trials/results.md) report what was tested and what remains unknown.
+This historical proposal led to [v0.1.0](https://github.com/samuelj1519/deep-think/releases/tag/v0.1.0). See the [original trial](../trials/results.md) for its evidence and [how the skill works](method.md) for the current approach.
 
 **If you could spend just a little more effort, what would help someone understand this question better?**
 

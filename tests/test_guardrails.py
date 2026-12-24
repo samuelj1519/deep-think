@@ -72,6 +72,20 @@ class Guardrails(unittest.TestCase):
         self.log.write_text("Rewritten release\n")
         self.assertEqual(len(check_repo(self.repo, "HEAD")), 3)
 
+    def test_preserve_english_study_inputs_and_scores(self):
+        records = [self.repo / "trials" / study / name
+                   for study in ("value", "distinction") for name in ("study.json", "score.json")]
+        records.append(self.repo / "trials/value/PLAN.md")
+        for file in records:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text("Original")
+        self.commit_baseline()
+        for file in records:
+            file.write_text("Changed")
+        errors = check_repo(self.repo, "HEAD")
+        for file in records:
+            self.assertIn(f"preserve recorded trial material: {file.relative_to(self.repo)}", errors)
+
     def test_missing_baseline_does_not_pass(self):
         with self.assertRaisesRegex(ValueError, "baseline unavailable"):
             check_repo(self.repo, "nonexistent")

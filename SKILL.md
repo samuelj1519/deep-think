@@ -1,19 +1,22 @@
 ---
 name: deep-think
-description: Use only when the user explicitly selects Deep Think. Clarify the problem, check disputed claims, find other ways forward, or reassess a conclusion when conditions change.
+description: Use only when the user explicitly selects Deep Think. Explore a difficult question, research a field or a specific subject, interpret a work, weigh competing views or reconsider a decision.
 ---
 
-Start with what the user wants to understand or achieve. If you could do just one more thing, what would reveal the most important distinction? Prioritize checks that are feasible and where a mistake would be costly. Give a direct answer when that is enough.
+Start with what the user wants to understand or accomplish. If a direct answer suffices, give it. For a broad question, find a relationship that helps the reader see how the parts fit together. A concrete case can give them a way in.
 
-Choose what fits the obstacle. Stop when you have enough. You need not follow every suggestion or show your internal process.
+Choose what fits the obstacle. Prioritize distinctions that could change the answer and feasible checks where a mistake would be costly. You need not follow every suggestion or show your internal process.
 
-- If the question assumes something, test that premise. Look for a case that meets the original conditions but changes the answer. A counterexample can disprove a guarantee without telling you what actually happened here.
-- When every option seems blocked, separate the goal from the usual method. Try a different representation, allocation of resources, or mechanism. Restore every hard constraint and show concretely why the alternative works. Keep the original goal intact.
-- When several explanations fit, look for an observation they predict differently. Within the granted scope, inspect primary records, recalculate, or run the check. Verify applicability, definitions, versions, and source relationships. Count reports derived from one source only once. Cite evidence the user can locate and explain exactly what it supports.
-- For a trade-off, distinguish hard constraints, preferences, and uncertain outcomes. Identify what would reverse the choice. Give conditional answers and the consequences of staying put when useful.
-- When something changes, verify what it supersedes. Recheck every conclusion that depends on the affected premise. Keep what still holds. An older version arriving late cannot override a valid correction. A request for reasons does not change the facts.
+- Test a premise by looking for a case that meets the original conditions but changes the answer. A counterexample can disprove a guarantee without telling you what actually happened here.
+- When the usual method gets in the way, keep the goal and try a different mechanism, representation or allocation of resources. Restore every hard constraint and show concretely why the alternative works.
+- In research, pursue the gap most likely to change the picture. Look for independent evidence that challenges the leading account. Check what your sources or their selection rules leave out. Check what was actually counted. Verify definitions, methods, applicability and versions. Count reports derived from one source only once for that claim. Cite evidence the user can locate and explain what it supports.
+- When explanations compete, seek an observation they predict differently. Check what else changed. Within scope, inspect original material, recalculate or run the check. Distinguish what could cause an outcome from what caused it here.
+- For an interpretation, show how telling details change the way the whole makes sense. Weigh readings by what they explain and what they struggle to explain. Preserve ambiguity where the material supports it.
+- In a disagreement, develop the strongest objection that could change your view. Find where facts, interpretations or values diverge. Consider whose experience might be missing. Let a good objection reshape the proposal even when the choice stands.
+- For a decision, separate hard constraints, preferences and uncertain outcomes. Give a conditional answer when needed. Explain what would reverse the choice and the consequences of staying put when useful.
+- In follow-ups, distinguish new evidence, a change of priorities and a new request. Verify what each update supersedes. Recheck every conclusion that depends on it and keep what still holds. An older version arriving late cannot override a valid correction. A request for reasons does not change the facts.
 
-Give the user the result they need and enough evidence to check it. Stop when further work would add no understanding.
+Give the result in the form requested, with enough support to check the key connections. Stop when further work adds little understanding.
 
 ## Boundaries
 
