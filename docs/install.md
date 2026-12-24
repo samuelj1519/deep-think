@@ -7,7 +7,7 @@ Choose one method. The installed skill is a single file at `deep-think/SKILL.md`
 With Node.js and npm installed, open your project and run the [skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx skills add https://github.com/samuelj1519/deep-think/raw/v0.3.0/SKILL.md
+npx skills add https://github.com/samuelj1519/deep-think/raw/v0.4.0/SKILL.md
 ```
 
 Review the scope and targets before confirming. Append `--global` for a user-wide installation or `--agent` followed by a target below to select an agent. A project install can create or update `skills-lock.json`.
@@ -28,7 +28,7 @@ The versioned `/raw/` URL above downloads just the skill. The shorthand `npx ski
 
 ## Install from the release ZIP
 
-Download [deep-think-0.3.0.zip](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/deep-think-0.3.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.3.0/SHA256SUMS) into an empty folder. GitHub's automatic source archives include the whole project.
+Download [deep-think-0.4.0.zip](https://github.com/samuelj1519/deep-think/releases/download/v0.4.0/deep-think-0.4.0.zip) and [SHA256SUMS](https://github.com/samuelj1519/deep-think/releases/download/v0.4.0/SHA256SUMS) into an empty folder. GitHub's automatic source archives include the whole project.
 
 ### Verify the download
 
@@ -36,10 +36,10 @@ On macOS or Linux, open the download folder and run the following commands.
 
 ```sh
 shasum -a 256 -c SHA256SUMS &&
-unzip -Z1 deep-think-0.3.0.zip
+unzip -Z1 deep-think-0.4.0.zip
 ```
 
-Linux also supports `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash .\deep-think-0.3.0.zip -Algorithm SHA256` with the checksum and inspect the ZIP contents.
+Linux also supports `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash .\deep-think-0.4.0.zip -Algorithm SHA256` with the checksum and inspect the ZIP contents.
 
 Stop if the checksum fails or the listing contains anything other than `deep-think/SKILL.md`. Extract into an empty folder and review the file. Keep the [MIT notice](../LICENSE) when redistributing the skill. The archive comment contains the full notice.
 

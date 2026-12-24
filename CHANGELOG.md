@@ -21,3 +21,9 @@
 - Simplified `scripts/export_deep_think.py` to avoid opening ancestor directories from `/`, fixing sandboxed and macOS `/tmp` exports, and expanded frontmatter validation to accept standard Agent Skills metadata.
 - Removed bulky historical synthetic trial archives (`trials/`), outdated revision-4 design docs, retired runner dead code, and local tool config from the main branch; historical v0.1.0–v0.2.0 trial records remain preserved in Git tag `v0.2.0`.
 - Streamlined repository guardrails, privacy checks, documentation, tests, and CI.
+
+## [0.4.0] - 2026-12-24
+
+- Upgraded `SKILL.md` into an executable 3-step deep-analysis protocol: adaptive level/scope calibration (college-sophomore clarity baseline, at most one brief calibration round), tool-backed primary-source verification (separating facts from stance, incentives, beliefs, and emotion; checking what metrics simplify away; time-anchoring perishable figures; deliberate disconfirming checks), and a clear report & practical value contract while preserving `## Boundaries` verbatim.
+- Added guidance for concise declarative headings, natural idiomatic prose, purposeful tables/diagrams, focusing depth on the 1–2 decisive tensions, cross-disciplinary reusable mental models, quick self-check rules for decisions, and concise follow-up directions.
+- Updated `README.md` and `docs/examples.md` to reflect the upgraded protocol.

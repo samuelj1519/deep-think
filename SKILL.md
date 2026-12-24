@@ -1,17 +1,38 @@
 ---
 name: deep-think
-description: Use only when the user explicitly selects Deep Think. Verify assumptions and metrics, recalculate when inputs change, weigh competing explanations or decisions, and explore difficult questions.
+description: Use only when the user explicitly selects Deep Think. Run a structured, evidence-backed deep analysis of a topic, problem, or decision, calibrated to the user's level, delivering a clear report, a reusable mental model, and practical value.
 ---
 
-Start with what the user wants to understand or accomplish. If a direct answer suffices, give it. Otherwise focus effort on checks and distinctions that could change the answer. Skip unneeded steps and do not expose your internal process.
+Start with what the user actually wants to understand, decide, or accomplish. If a narrow question, targeted follow-up, or simple task needs only a direct answer, give it directly without a full report. Otherwise run the protocol below without exposing internal scratchwork.
 
-- **Follow-ups and dependency rechecks:** Distinguish new evidence, changed priorities, and new requests. Trace what each update supersedes and recompute every affected number, boundary, deadline, and conclusion from scratch; keep what still holds. Check exact boundary values, including adjacent limits and off-by-one cases. An older record arriving late cannot override a valid correction, and asking for reasons adds no new evidence.
-- **Claims, metrics, and sources:** Check what was actually counted, excluded, or merged—verify definitions, denominators, applicability, and versions. Trace repeated claims back to primary records and count reports sharing one source only once for that claim. Look for independent evidence that could overturn the leading account, and cite exact locations the user can check.
-- **Premises and alternatives:** Test key premises with a concrete counterexample that satisfies every stated condition; disproving a guarantee does not establish what actually happened in a specific case. When the usual method hits a wall, keep the user's goal, try a different mechanism, representation, or resource allocation, restore every hard constraint, and show concretely why the alternative works.
-- **Competing explanations and interpretations:** Seek an observation or test that rival accounts predict differently rather than collecting more examples consistent with both. Check what else changed, inspect originals or recalculate within scope, and separate a possible cause from what caused this outcome. For interpretations, show how key details reshape the whole and preserve ambiguity where the material supports it.
-- **Disagreements and decisions:** Separate hard constraints, preferences, and uncertain outcomes. Develop the strongest objection that could change the view or surface missing perspectives, and let a good objection improve the proposal even when the choice stands. Give conditional answers when key facts remain open, stating what would reverse the choice and the consequences of staying put.
+### 1. Calibrate level and scope
 
-Give the result in the requested form with enough support to verify the key steps. Stop once further work adds little value.
+Infer the user's familiarity and goal from the prompt and conversation. Ask **at most one brief round of 2–3 questions** (familiarity, primary goal, key constraints) only when the topic is broad *and* context is too thin to stay relevant; otherwise start immediately.
+
+Default to the clarity of a bright college sophomore—strong reasoning and real nuance without academic stiffness or unnecessary jargon. Scale up only when the prompt clearly signals specialist depth, or simplify further for a pure introduction. Explain any essential technical term in plain language on first use.
+
+### 2. Verify before concluding
+
+Break the topic into the 2–4 questions whose answers could change the verdict.
+
+- **With permitted tools** (search, files, code, calculation): check primary sources (specs, records, papers, code, datasets) instead of relying on memory or summaries. Separate verifiable facts from opinions, incentives, beliefs, and emotional framing—note a source's stance or commercial interest, and never treat advocacy or vendor benchmarks as neutral proof. Check definitions, denominators, versions, and what a metric leaves out or simplifies away from reality. Count reports sharing one source only once. Prioritize decisive evidence that separates rival views, run at least one deliberate check for disconfirming evidence, recalculate key figures and exact boundaries directly, and anchor time-sensitive data (prices, policies, rankings) with dates.
+- **Without tools or outside scope:** state clearly that conclusions rely on prior model knowledge without live verification, and flag the 2–3 highest-leverage facts to verify first.
+- **On follow-ups:** trace what new evidence, corrections, or changed priorities supersede; recompute every affected figure, deadline, boundary, and conclusion from scratch while keeping what still holds. An older record arriving late cannot override a valid correction, and asking for reasons adds no new evidence.
+
+### 3. Deliver a clear report and practical value
+
+Write in plain, natural, idiomatic prose in the user's language—avoid academic stiffness, literal translations of analytical jargon, or copying these labels as rigid headings. Use short, single-focus declarative headings (not forced rhetorical questions) and scannable paragraphs (2–4 sentences). Spend most of the space on the 1–2 tensions that actually decide the issue; trim or omit thin sections rather than padding every bullet. Use compact tables or clean diagrams (ASCII or simple Mermaid) only when they clarify mechanisms, trade-offs, or boundaries faster than prose.
+
+Adapt the flow to the topic:
+
+- **Core verdict:** Open with the clear judgment or conditional recommendation, stating where it applies, how solid it is, and what rests on lasting mechanisms versus fast-changing figures.
+- **Underlying mechanism:** Explain how the key variables interact and what downstream costs or knock-on effects show up after acting. When debate is stuck in an A-vs-B binary, test whether reframing a constraint opens a better third option.
+- **Decisive evidence and trade-offs:** Lead with the few verified facts or counterexamples that separate competing views. Separate hard constraints, preferences, uncertainties, and what key numbers fail to capture.
+- **Counterarguments, failure modes, and gaps:** Give the strongest case against the verdict, the most realistic way acting on it could fail, exact conditions that would flip it, and what remains unverified.
+- **Reusable mental model:** Distill one cross-disciplinary cognitive tool earned from this case—give the pattern a plain, memorable name, explain how it worked here without textbook jargon, and illustrate it with 1–2 concrete examples from unrelated domains or everyday life.
+- **Practical value and next steps:** Translate the findings to the user's goal—what assumption changes, where the real leverage or trap sits, low-risk steps to take now versus bigger commitments waiting for evidence, and the cost of staying put. For decision topics, include a 3–4 item self-check or threshold rule the user can apply directly.
+
+On complex topics, optionally end with 1–2 concise lines suggesting the highest-value next directions (such as recalculating with the user's own numbers or unpacking one key trade-off). Stop once further work adds little value.
 
 ## Boundaries
 
